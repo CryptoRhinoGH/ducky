@@ -213,6 +213,7 @@
   }));
 
   function change(index, clip) {
+    if (!help.hidden) closeSteps();
     cancelAnimationFrame(frame);
     recording?.pause();
     releaseKeys();
@@ -513,7 +514,7 @@
   const settle = index => scrollTo({top:tour.offsetTop + index * step(), behavior:"smooth"});
   let wheelTime = -Infinity, direction = 0, began = 0, previous = 0, peak = 0;
   document.addEventListener("wheel", event => {
-    if (film.open || !pinned() || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
+    if (event.target.closest(".install-help") || film.open || !pinned() || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const now = performance.now();
     const sign = Math.sign(event.deltaY);
@@ -548,7 +549,7 @@
   // side of the midpoint, where mandatory snapping would return to start.
   let finger;
   tour.addEventListener("touchstart", event => {
-    finger = pinned() && event.touches.length === 1 && offset() <= last + .002 ? offset() : null;
+    finger = !event.target.closest(".install-help, #install-line") && pinned() && event.touches.length === 1 && offset() <= last + .002 ? offset() : null;
   }, {passive:true});
   tour.addEventListener("touchend", () => {
     if (finger == null || !pinned()) return;
@@ -562,6 +563,11 @@
 
   tabs.forEach((tab, i) => tab.addEventListener("click", () => jump(i)));
   tour.querySelector(".replay").addEventListener("click", () => jump(selected));
+  document.querySelector('nav a[href="#get"]').addEventListener("click", event => {
+    event.preventDefault();
+    jump(0);
+    (copy.disabled ? hear : copy).focus({preventScroll:true});
+  });
   document.querySelector("#next").addEventListener("click", event => {
     event.preventDefault();
     jump(1);

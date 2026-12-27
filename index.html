@@ -15,13 +15,15 @@
 </head>
 <body id="top">
 <a class="skip" href="#ideas">Skip desktop examples</a>
-<section class="tour" id="main" aria-label="Ducky at work">
+<section class="tour" id="get" aria-label="Install Ducky and see it at work">
   <div class="stops" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="stage" id="examples" data-job="0">
     <div class="desktop">
     <header>
       <a class="brand" href="#top"><img src="art/ducky.svg" alt="">Ducky</a>
-      <nav aria-label="Main"><a href="#notch">The notch</a><a href="#faq">FAQ</a><a class="button" href="#get">Get Ducky ↓</a></nav>
+      <nav aria-label="Main"><a href="#notch">The notch</a><a href="#faq">FAQ</a><button id="watch" class="button" aria-haspopup="dialog" aria-controls="film-player">
+        <svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>Watch the film
+      </button><a class="button" href="#get">Get Ducky ↑</a></nav>
     </header>
     <div class="live-notch">
       <div class="notch-head">
@@ -44,20 +46,60 @@
       <article class="job first" data-video="" data-result="40 PDFs. $9,600 plus $480 tax." aria-label="Turn these invoices into a spreadsheet.">
         <div class="intro">
           <h1>Say it.<br> <span>Ducky</span> does it.</h1>
-          <strong class="voice">Hold two keys and talk to your Mac.</strong>
+          <strong class="voice">Hold two keys and talk to your Mac to sort files, compare tabs or fill in a spreadsheet.</strong>
+          <div class="installer">
+            <div class="install-label">
+              <span id="compatible">For Macs with an Apple chip · macOS 26</span>
+              <a id="read-script" hidden>Read what it does</a>
+            </div>
+            <div class="install-box">
+              <span id="pending">Coming soon</span>
+              <code id="install-line" hidden></code>
+              <button class="button" id="copy" aria-describedby="compatible" aria-live="polite" aria-controls="line-help" aria-expanded="false" disabled>Copy</button>
+            </div>
+            <div class="alternatives">
+              <svg class="curl" viewBox="0 0 92 54" fill="none" aria-hidden="true">
+                <defs><path id="pen" d="M7 5C3 32 37 49 50 26C59 9 29 12 32 32C35 51 58 50 84 32M66 31Q77 33 85 31Q81 38 75 46"/></defs>
+                <use href="#pen" stroke="#fff5ec" stroke-width="7"/><use href="#pen" stroke="#cd1258" stroke-width="3.8"/>
+              </svg>
+              <a id="download" aria-describedby="release" role="link" aria-disabled="true" aria-controls="zip-help" aria-expanded="false">or get the zip instead</a>
+              <span id="release">Coming soon</span>
+            </div>
+            <span class="copy-status" role="status"></span>
+          </div>
           <div class="shortcut">
             <kbd>⌃ Control</kbd> + <kbd>⌥ Option</kbd>
             <button type="button" class="hear" hidden>Hear it</button>
+            <a id="next" href="#examples">Next job <span aria-hidden="true">↓</span></a>
           </div>
-          <p>Ducky uses your Claude or ChatGPT plan to read files, compare tabs and fill in sheets.</p>
-          <div class="actions">
-            <button id="watch" class="button" aria-haspopup="dialog" aria-controls="film-player">
-              <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>Watch the film
-            </button>
-            <a id="next" class="button" href="#examples">Next job <span aria-hidden="true">↓</span></a>
-          </div>
-          <small>You get the sheet. Ducky asks before sharing it.</small>
         </div>
+        <section class="install-help" aria-label="Installation steps" tabindex="0" hidden>
+          <button type="button" class="back-demo">Back to Ducky <span aria-hidden="true">×</span></button>
+          <div id="line-help" hidden>
+            <h2>Install with one line</h2>
+            <ol>
+              <li><strong>Open Terminal.</strong>Press Command-Space, type <b>Terminal</b> and press Return.</li>
+              <li><strong>Paste the line.</strong>Press Command-V. If macOS blocks text from your browser, check the line and choose <b>Paste Anyway</b>.</li>
+              <li><strong>Press Return.</strong>Ducky opens when the installation finishes.</li>
+            </ol>
+            <p>The line gets the newest Ducky from our public GitHub, checks it, puts it in Applications and opens it. No password or questions. Use the same line to update Ducky.</p>
+          </div>
+          <div id="link-help" hidden>
+            <h2>Open the link on your Mac</h2>
+            <p>Send yourself the link, then open it on a Mac with an Apple chip and macOS 26. You can install Ducky there with one line or download the zip.</p>
+          </div>
+          <div id="zip-help" hidden>
+            <h2>Install from the zip</h2>
+            <p>Ducky isn’t registered with Apple, so macOS warns you when you open it. Only continue if you trust where it came from.</p>
+            <ol>
+              <li><img src="art/install-move.png" width="254" height="126" loading="lazy" alt="Drag the Ducky app to the Applications folder."><strong>Move the app.</strong>In Downloads, open the zip, then the Ducky folder. Drag Ducky into Applications.</li>
+              <li><img src="art/install-done.png" width="254" height="126" loading="lazy" alt="The Ducky Not Opened alert with Done marked and Move to Trash crossed out."><strong>Click Done.</strong>Open Ducky in Applications. When macOS can’t verify it, choose <b>Done</b>. Don’t click Move to Trash.</li>
+              <li><img src="art/install-allow.png" width="254" height="126" loading="lazy" alt="Open Anyway in Privacy &amp; Security."><strong>Allow Ducky.</strong>In System Settings, select Privacy &amp; Security. Scroll down, click <b>Open Anyway</b> for Ducky and confirm.</li>
+              <li><img src="art/install-notch.png" width="254" height="126" loading="lazy" alt="The duck in the notch at the top of the screen."><strong>Find the duck.</strong>Ducky opens in the notch at the top of your screen.</li>
+            </ol>
+            <a href="install.pdf">Open the one-page guide (PDF)</a>
+          </div>
+        </section>
         <div class="expenses">
           <div class="ability"><h2>Turn a pile of files into one sheet.</h2></div>
           <div class="inputs" aria-hidden="true">
@@ -179,7 +221,7 @@
     </div>
     <svg class="hover-pointer" hidden aria-hidden="true" viewBox="0 0 32 40"><path fill="#19121f" stroke="white" stroke-linejoin="round" stroke-width="2" d="M2 2L28 24L17 25L24 35L18 38L11 27L3 35Z"/></svg>
     <div class="summary" role="status"></div>
-    <div class="demo-label">Simulated · <span class="count">1 of 4</span><span class="scroll-cue"> ↓</span></div>
+    <div class="demo-label"><span class="sim-label">Simulated · </span><span class="count">1 of 4</span><span class="scroll-cue"> ↓</span></div>
     <div class="dock" role="group" aria-label="Choose an example">
       <button aria-pressed="true"><i class="chart-icon"></i>Invoices</button>
       <button aria-pressed="false"><i class="web-icon"></i>Laptops</button>
@@ -277,27 +319,12 @@
     </div>
   </section>
 
-  <section id="get">
-    <div class="wrap">
-      <img src="ducky.png" width="104" height="104" alt="">
-      <h2>Get Ducky</h2>
-      <p>You’ll need a Mac with Apple silicon (M1 or newer), macOS 26 and a paid Claude or ChatGPT plan.</p>
-      <ol>
-        <li><strong>Open Ducky.</strong> Move Ducky to Applications, then open it. <a href="#first-start">See a warning?</a></li>
-        <li><strong>Get connected.</strong> Sign in with your plan and choose what Ducky can use.</li>
-        <li><strong>Say hello.</strong> Hold Control and Option together, talk, then let go. You can also type.</li>
-      </ol>
-      <a class="button" id="download" aria-describedby="compatible" role="link" aria-disabled="true">Download for Mac <span>Coming soon</span></a>
-      <small id="compatible">Apple silicon (M1 or newer) · macOS 26<br>Ducky won’t open on Intel Macs.</small>
-    </div>
-  </section>
-
   <section id="faq" class="wrap">
     <h2>Questions</h2>
     <div>
-      <details><summary>How much does Ducky cost?</summary><p>Ducky is free. You pay for your own Claude or ChatGPT plan.</p></details>
+      <details><summary>How much does Ducky cost?</summary><p>Ducky is free. You’ll need your own paid Claude or ChatGPT plan.</p></details>
       <details><summary>What can it see, and where does that go?</summary><p>With your permission, Ducky can hear you, see your screen, read web pages and open files. What the job needs goes to Claude or ChatGPT under your own account. That can include private information visible in a window.</p></details>
-      <details id="first-start"><summary>Why does macOS warn me the first time?</summary><p>Ducky isn’t registered with Apple, so macOS can’t verify it. Only continue if you trust the download and know it hasn’t been altered. After trying to open Ducky, go to System Settings → Privacy &amp; Security, choose <strong>Open Anyway</strong> for Ducky, then confirm. If the alert says it’s damaged or will harm your Mac, stop.</p></details>
+      <details id="first-start"><summary>Why does macOS warn me the first time?</summary><p>Ducky isn’t registered with Apple. Only continue if you trust the download and know it hasn’t been altered. If the alert says Ducky is damaged or will harm your Mac, stop. For the verification warning, <a href="install.pdf">follow the illustrated guide (PDF)</a>. If <strong>Open Anyway</strong> is missing, open Ducky again, click <strong>Done</strong> and look again in Privacy &amp; Security.</p></details>
       <details><summary>Which browsers work?</summary><p>Chrome and other browsers built on Chromium. For background browsing, setup offers to add a helper extension. It needs Developer mode to stay on.</p></details>
       <details><summary>How do I remove Ducky?</summary><p>Quit Ducky and move it from Applications to the Trash. If you added the browser helper, remove it from your browser’s Extensions page too.</p></details>
     </div>

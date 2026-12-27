@@ -1,19 +1,118 @@
-// A missing or incomplete release leaves the original Coming soon label.
+// Both install choices stay unavailable until the same zip release is ready.
+const firstJob = document.querySelector(".first");
+const help = firstJob.querySelector(".install-help");
+const copy = document.querySelector("#copy");
+const line = document.querySelector("#install-line");
+const zip = document.querySelector("#download");
+const statusLine = firstJob.querySelector(".copy-status");
+const platform = navigator.userAgentData?.platform || navigator.platform;
+const onMac = /^Mac/i.test(platform) && !navigator.maxTouchPoints && !navigator.userAgentData?.mobile;
+const website = "https://cryptorhinogh.github.io/ducky/";
+const command = "curl -fsSL https://cryptorhinogh.github.io/ducky/install.sh | bash";
+if (onMac) document.querySelector("#compatible").textContent = "One-line install (recommended) · Apple chip · macOS 26";
+else line.classList.add("share-link");
+const copyLabel = onMac ? "Copy" : "Copy link";
+copy.textContent = copyLabel;
+copy.setAttribute("aria-controls", onMac ? "line-help" : "link-help");
+let feedbackTimer, trigger, copyAttempt = 0;
+
+function closeSteps() {
+  copyAttempt++;
+  help.hidden = true;
+  firstJob.classList.remove("guiding");
+  for (const button of [copy, zip]) button.setAttribute("aria-expanded", "false");
+  clearTimeout(feedbackTimer);
+  copy.textContent = copyLabel;
+  statusLine.textContent = "";
+}
+
+function showSteps(button) {
+  trigger = button;
+  for (const action of [copy, zip]) action.setAttribute("aria-expanded", action === button);
+  for (const panel of help.querySelectorAll("div")) panel.hidden = panel.id !== button.getAttribute("aria-controls");
+  firstJob.classList.add("guiding");
+  help.hidden = false;
+  help.scrollTop = 0;
+}
+
+function returnToDemo() {
+  closeSteps();
+  trigger?.focus({preventScroll:true});
+}
+help.querySelector(".back-demo").addEventListener("click", returnToDemo);
+firstJob.addEventListener("keydown", event => {
+  if (!help.hidden && event.key === "Escape") returnToDemo();
+});
+
+copy.addEventListener("click", async () => {
+  const attempt = ++copyAttempt;
+  const value = line.textContent;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(value);
+    copied = true;
+  } catch {
+    // If the browser blocks clipboard access, leave the exact text selected.
+    if (attempt !== copyAttempt || firstJob.hidden) return;
+    const selection = window.getSelection();
+    selection.selectAllChildren(line);
+    try { copied = document.execCommand("copy"); } catch { /* Keep the selection. */ }
+    if (copied) selection.removeAllRanges();
+  }
+  if (attempt !== copyAttempt || firstJob.hidden) return;
+  clearTimeout(feedbackTimer);
+  if (!copied) {
+    statusLine.textContent = onMac ? "Press Command-C to copy the selected line." : "Choose Copy for the selected link.";
+    return;
+  }
+  confirmCopy();
+});
+line.addEventListener("copy", () => {
+  if (statusLine.textContent && window.getSelection().toString() === line.textContent) {
+    confirmCopy();
+  }
+});
+function confirmCopy() {
+  clearTimeout(feedbackTimer);
+  copy.textContent = "Copied";
+  statusLine.textContent = "";
+  showSteps(copy);
+  feedbackTimer = setTimeout(() => { copy.textContent = copyLabel; }, 3000);
+}
+zip.addEventListener("click", () => {
+  if (!zip.hasAttribute("href")) return;
+  closeSteps();
+  showSteps(zip);
+});
+
 async function showRelease() {
   if (location.protocol === "file:") return;
   try {
     const response = await fetch("./release.json", {redirect:"error", credentials:"omit"});
     if (!response.ok) return;
-    const {url, version, size} = await response.json();
+    const {url, version, size, file} = await response.json();
     if (typeof version !== "string" || !version.trim() || !Number.isSafeInteger(size) ||
-        size <= 0 || new URL(url).protocol !== "https:") return;
-    const link = document.querySelector("#download");
-    const mb = (size / 1_000_000).toLocaleString("en-US", {maximumFractionDigits:1});
-    link.querySelector("span").textContent = version.trim() + " · " + mb + " MB";
-    link.href = url;
-    link.removeAttribute("aria-disabled");
+        size <= 0 || typeof file !== "string" || !/^[^/\\]+\.zip$/i.test(file)) return;
+    const source = new URL(url);
+    if (source.origin !== "https://github.com" || source.username || source.password ||
+        !/^\/CryptoRhinoGH\/ducky\/releases\/(download\/[^/]+|latest\/download)\//i.test(source.pathname) ||
+        decodeURIComponent(source.pathname.split("/").pop()) !== file) return;
+    const mb = (size / 1000000).toLocaleString("en-US", {maximumFractionDigits:1});
+    document.querySelector("#release").textContent = file + " · " + mb + " MB · v" + version.trim().replace(/^v/i, "");
+    zip.href = url;
+    zip.download = file;
+    zip.removeAttribute("aria-disabled");
+    document.querySelector("#pending").hidden = true;
+    line.textContent = onMac ? command : website;
+    line.hidden = false;
+    copy.disabled = false;
+    if (onMac) {
+      const script = document.querySelector("#read-script");
+      script.href = "install.sh";
+      script.hidden = false;
+    }
   } catch {
-    // The rest of the page works offline too.
+    // Offline and incomplete releases keep the same Coming soon state.
   }
 }
 showRelease();
@@ -72,10 +171,6 @@ function openAnswer() {
 }
 openAnswer();
 window.addEventListener("hashchange", openAnswer);
-document.querySelector('a[href="#first-start"]').addEventListener("click", () => {
-  document.querySelector("#first-start").open = true;
-});
-
 // The examples are local simulations, with no microphone or network access.
 const requests = document.querySelectorAll(".requests button");
 const sample = document.querySelector(".sample");

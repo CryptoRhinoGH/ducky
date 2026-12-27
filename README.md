@@ -22,13 +22,35 @@ Rest the pointer on the notch to see what’s running, check progress or stop a 
 
 [See Ducky at work](https://cryptorhinogh.github.io/ducky/) · [More things to ask](https://cryptorhinogh.github.io/ducky/#ideas) · [Try the seven notch gestures](https://cryptorhinogh.github.io/ducky/#notch)
 
-## Getting started
+## Install Ducky
 
-The first download is coming soon. Ducky is free. You’ll need a **Mac with Apple silicon (M1 or newer) and macOS 26**, plus a paid Claude or ChatGPT plan. Ducky won’t open on Intel Macs.
+You’ll need **a Mac with an Apple chip (M1 or newer) and macOS 26**, plus a paid Claude or ChatGPT plan. Ducky is free. Both options on the [install page](https://cryptorhinogh.github.io/ducky/#get) show **Coming soon** until the first release.
 
-1. Move Ducky to Applications, then open it. [Why does macOS warn me?](https://cryptorhinogh.github.io/ducky/#first-start)
-2. Connect your plan. Ducky walks you through each permission.
-3. Hold the two keys, say what you need, then let go. You can also type.
+### One line (recommended)
+
+1. On your Mac, [open the install page](https://cryptorhinogh.github.io/ducky/#get) and click **Copy**. On a phone, **Copy link** lets you send the page to your Mac.
+2. Press **Command-Space**, type **Terminal** and press **Return**.
+3. Paste with **Command-V** and press **Return**. If macOS blocks text from your browser, check the line and choose **Paste Anyway**.
+
+The line gets the newest Ducky from our public GitHub, checks it, puts it in Applications and opens it. No password or questions. Use the same line for updates. To check the installer first, choose **Read what it does** beside the line.
+
+### Rather not use Terminal? Download the zip.
+
+On the [install page](https://cryptorhinogh.github.io/ducky/#get), choose **or get the zip instead**. Ducky isn’t registered with Apple, so macOS warns you the first time. Only continue if you trust where it came from. [Open the one-page guide (PDF)](https://cryptorhinogh.github.io/ducky/install.pdf)
+
+1. In Downloads, open the zip, then the Ducky folder. Drag Ducky into Applications.<br>
+   <img src="art/install-move.png" alt="Drag Ducky into Applications" width="258">
+
+2. Open Ducky in Applications. When macOS says it can’t verify Ducky, click **Done**. Don’t click Move to Trash.<br>
+   <img src="art/install-done.png" alt="Choose Done in the warning" width="258">
+
+3. In System Settings, choose **Privacy & Security**. Scroll down, click **Open Anyway** for Ducky and confirm.<br>
+   <img src="art/install-allow.png" alt="Open Anyway in Privacy and Security" width="258">
+
+4. Ducky opens in the notch at the top of your screen.<br>
+   <img src="art/install-notch.png" alt="The duck at the top of the screen" width="258">
+
+Once Ducky opens, connect your plan and choose what it can use. Hold **Control and Option**, talk, then let go. You can also type.
 
 ## What Ducky can see
 
