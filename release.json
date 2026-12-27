@@ -2,8 +2,8 @@
   "version": "1.0",
   "build": 2,
   "file": "Ducky.zip",
-  "size": 10232660,
-  "sha256": "99816a0aada29de3def73a194c90d71be1a957d34c6596c4928219a4d4ce4dc4",
+  "size": 10233575,
+  "sha256": "d28ea9534af39b83b8500633db232dfb51865907f946501637e7ea32793fe26c",
   "url": "https://github.com/CryptoRhinoGH/ducky/releases/download/v1.0/Ducky.zip",
   "macOS": "26.0",
   "chip": "Apple silicon"
