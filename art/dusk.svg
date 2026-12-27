@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#101126"/><stop offset="1" stop-color="#221d45"/></linearGradient>
+    <linearGradient id="rim" x1=".1" x2=".94" y2=".2"><stop stop-color="#14264c"/><stop offset=".33" stop-color="#342775"/><stop offset=".58" stop-color="#6b3cfd"/><stop offset=".83" stop-color="#fa6d79"/><stop offset="1" stop-color="#401a58"/></linearGradient>
+    <linearGradient id="blue" x1=".3" x2=".96" y2=".3"><stop stop-color="#182348"/><stop offset=".5" stop-color="#111334"/><stop offset=".75" stop-color="#3e2185"/><stop offset="1" stop-color="#b5408b"/></linearGradient>
+    <linearGradient id="front" x1="0" x2="1"><stop stop-color="#25488a"/><stop offset=".4" stop-color="#111521"/><stop offset="1" stop-color="#251946"/></linearGradient>
+  </defs>
+  <path fill="url(#night)" d="M0 0H1500V900H0Z"/>
+  <path fill="url(#rim)" d="M0 330C340 810 990 -360 1500 110V900H0Z"/>
+  <path fill="url(#blue)" d="M0 595C400 1070 990 0 1500 310V900H0Z"/>
+  <path fill="url(#front)" d="M0 810C430 1250 1070 245 1500 545V900H0Z"/>
+</svg>
