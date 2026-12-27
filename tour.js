@@ -5,6 +5,7 @@
   const tabs = Array.from(tour.querySelectorAll(".dock button:not(.replay)"));
   const speech = tour.querySelector(".heard span");
   const hear = tour.querySelector(".hear");
+  const film = document.querySelector("#film-player");
   const answer = tour.querySelector(".answer");
   const summary = tour.querySelector(".summary");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,6 +78,9 @@
   }
 
   hear.hidden = false;
+  film.addEventListener("beforetoggle", event => {
+    if (event.newState === "open" && voice) stopVoice("Stopped.");
+  });
   hear.addEventListener("click", () => {
     if (voice) return stopVoice("Stopped.");
     const clip = new Audio("media/invoices.m4a");
@@ -509,7 +513,7 @@
   const settle = index => scrollTo({top:tour.offsetTop + index * step(), behavior:"smooth"});
   let wheelTime = -Infinity, direction = 0, began = 0, previous = 0, peak = 0;
   document.addEventListener("wheel", event => {
-    if (!pinned() || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
+    if (film.open || !pinned() || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const now = performance.now();
     const sign = Math.sign(event.deltaY);
@@ -558,8 +562,7 @@
 
   tabs.forEach((tab, i) => tab.addEventListener("click", () => jump(i)));
   tour.querySelector(".replay").addEventListener("click", () => jump(selected));
-  const more = document.querySelector("#watch");
-  if (!filmReady) more.addEventListener("click", event => {
+  document.querySelector("#next").addEventListener("click", event => {
     event.preventDefault();
     jump(1);
     tabs[1].focus({preventScroll:true});

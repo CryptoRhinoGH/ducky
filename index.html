@@ -50,7 +50,12 @@
             <button type="button" class="hear" hidden>Hear it</button>
           </div>
           <p>Ducky uses your Claude or ChatGPT plan to read files, compare tabs and fill in sheets.</p>
-          <a id="watch" class="button" href="#examples">Next job <span aria-hidden="true">↓</span></a>
+          <div class="actions">
+            <button id="watch" class="button" aria-haspopup="dialog" aria-controls="film-player">
+              <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>Watch the film
+            </button>
+            <a id="next" class="button" href="#examples">Next job <span aria-hidden="true">↓</span></a>
+          </div>
           <small>You get the sheet. Ducky asks before sharing it.</small>
         </div>
         <div class="expenses">
@@ -186,9 +191,15 @@
     </div>
   </div>
 </section>
-<dialog id="film" aria-label="Ducky in action">
-  <button aria-label="Close film" autofocus>×</button>
-  <video controls playsinline preload="none" width="1920" height="1080"></video>
+<dialog id="film-player" aria-label="Ducky in action">
+  <button class="close-film" aria-label="Close film">×</button>
+  <button id="film" class="play-film" hidden autofocus>
+    <img width="1920" height="1080" alt="">
+    <span class="button">▶ Play film · 1:18</span>
+  </button>
+  <video controls playsinline preload="none" width="1920" height="1080" aria-label="Ducky · Monday review">
+    <track kind="captions" srclang="en" label="English">
+  </video>
   <p hidden>The film couldn’t load. <a href="#examples">Explore the examples</a>.</p>
 </dialog>
 
@@ -294,7 +305,9 @@
 </main>
 <footer class="wrap">
   <a class="brand" href="#top"><img src="art/ducky.svg" alt="">Ducky</a>
-  <p>Ducky takes its name from a real pink rubber duck in a red cowboy hat.</p>
+  <p>Ducky takes its name from a real pink rubber duck in a red cowboy hat.
+    <small>Music by HoliznaCC0. <a href="https://freemusicarchive.org/music/holiznacc0/waves-of-nostalgia-2/cyber-anxiety/">Cyber Anxiety</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · edited for this film. Synthetic voice by Kokoro.</small>
+  </p>
   <a href="#top">Back to top ↑</a>
 </footer>
 </div>

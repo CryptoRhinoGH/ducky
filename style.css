@@ -118,6 +118,13 @@ h1 {font-size:min(6.5vw,10.7svh,111px);letter-spacing:-.052em;line-height:1.02;t
 [data-phase=stopped] .heard .level {visibility:hidden}
 .intro p {margin:.85em 0 1em;font-size:clamp(18px,1.55vw,25px);line-height:1.44;max-width:21em;letter-spacing:-.01em;color:#fff}
 .intro .button {font-size:clamp(17px,1.35vw,21px);color:#44112b;background:#fff}
+.actions {display:flex;align-items:center;gap:.7em}
+.actions .button {white-space:nowrap;gap:.58em}
+#watch {background:#ffed9c}
+#watch:hover {background:#fff4c5}
+@media (min-width:761px) and (max-width:910px) {
+  .actions .button {font-size:16px;padding:.9em 1em}
+}
 .intro small {display:block;font-size:clamp(14px,1.08vw,16px);margin-top:16px;font-weight:500}
 .expenses {position:relative;height:100%}
 .inputs {position:absolute;inset:0 0 54%}
@@ -206,12 +213,16 @@ tr[data-show].pending {translate:none}
 .replay {margin-left:6px;padding-left:12px;border-left:1px solid #fff5;border-radius:0!important}
 .replay svg {padding:6px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;box-shadow:none}
 .more {position:absolute;right:4%;bottom:44px}
-dialog {border:none;background:black;color:white;border-radius:22px;width:min(95vw,1160px);padding:0;overflow:visible}
+dialog {border:none;background:black;color:white;border-radius:clamp(10px,1.3vw,20px);max-width:none;width:min(95vw,1440px,(100dvh - 120px) * 16 / 9);padding:0;overflow:visible}
 dialog::backdrop {background:#071121de}
-dialog video {width:100%;height:auto;max-height:min(78vh,100dvh - 116px);border-radius:inherit}
-dialog button {position:absolute;right:0;bottom:calc(100% + 8px);width:44px;height:44px;font:32px/1 system-ui}
+dialog video,.play-film,.play-film img {display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:inherit}
+dialog video::cue {background:rgba(5,5,7,.9);color:white}
+.close-film {position:absolute;right:0;bottom:calc(100% + 8px);width:44px;height:44px;font:32px/1 system-ui;background:#050507b3;border-radius:50%}
+.play-film {position:relative}
+.play-film .button {position:absolute;top:50%;left:50%;translate:-50% -50%;white-space:nowrap;color:white;background:#050507ed;font-size:clamp(15px,2vw,23px)}
+dialog button:focus-visible {outline:2px solid #ffed9c;outline-offset:3px}
 dialog p {padding:20px;color:white}
-body:has(dialog[open]) {overflow:hidden}
+html:has(dialog[open]) {overflow:hidden}
 .playground .wrap>p,#get .wrap>p {max-width:35em;margin:1em auto 0;font-size:clamp(18px,1.55vw,22px)}
 ol {display:grid;grid-template-columns:repeat(3,1fr);gap:6%}
 .playground,#get {text-align:center}
@@ -253,6 +264,8 @@ details p {padding:0 2em 1.5em 0}
 footer {border-top:1px solid var(--line);padding:30px 0 50px}
 footer .brand {font-size:26px}
 footer p {font-size:15px;text-align:center;max-width:48%;text-wrap:balance}
+footer small {display:block;margin-top:.55em;font-size:13px}
+footer small a {font-size:inherit;text-decoration:underline}
 
 @media (max-width:1000px) {
   :root {--width:86%;font-size:17px}
@@ -345,8 +358,9 @@ footer p {font-size:15px;text-align:center;max-width:48%;text-wrap:balance}
   h1 br {display:none}
   .intro p {font-size:clamp(15px,2svh,18px);margin:.6em auto;line-height:1.32;max-width:26em;text-wrap:balance}
   .intro small {font-size:13px;margin:0}
-  .intro .button {display:none}
-  .intro .button[aria-haspopup] {display:inline-flex;padding:.45em .85em;font-size:14px;margin-bottom:.5em}
+  .actions {justify-content:center;gap:.5em;margin-bottom:.4em}
+  .actions .button {padding:.7em 1em;font-size:14px}
+  #watch svg {width:11px;height:13px}
   .expenses {width:100%;flex:1}
   .inputs {inset:0 0 57%}
   .mascot {width:auto;height:109%;bottom:-8%;left:0}
@@ -766,6 +780,8 @@ footer p {font-size:15px;text-align:center;max-width:48%;text-wrap:balance}
 }
 @media (max-width:760px) and (max-height:710px) {
   .intro small {display:none}
+  .actions {margin-bottom:0}
+  .actions .button {padding:.58em .88em}
   .sheet thead {display:none}
   .index-grid {margin:.25em 0}
   .first .sheet td,.first .sheet th {padding-block:.19em}

@@ -6,6 +6,11 @@
 
 Hold two keys and talk to your Mac. Press **Control and Option** together, say what you need and let go. Ducky lives in your Mac’s notch. It uses your Claude or ChatGPT plan to look at the app, page or file the job needs and do the work. You see the result and decide what to share.
 
+<p align="center">
+  <a href="https://cryptorhinogh.github.io/ducky/#film"><img src="media/poster.jpg" alt="Watch the film — Ducky pulls together a bakery’s Monday review" width="800"><br>▶ Watch the film · 1:18</a><br>
+  <sub>Screen simulated, sequences shortened. Synthetic voice by Kokoro. Music by HoliznaCC0. <a href="https://freemusicarchive.org/music/holiznacc0/waves-of-nostalgia-2/cyber-anxiety/">Cyber Anxiety</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · edited for this film.</sub>
+</p>
+
 Ducky tries your connected accounts, files and Mac tools first, then apps or the browser in the background, using the screen only when needed.
 
 - **Turn a pile of files into one sheet.** “Turn these invoices into a spreadsheet.” Ducky reads 40 invoice PDFs directly, puts dates, vendors, tax and amounts into columns, then charts spending by supplier.

@@ -1,5 +1,3 @@
-const filmReady = false; // Set when media/ducky.mp4 and media/poster.jpg are here.
-
 // A missing or incomplete release leaves the original Coming soon label.
 async function showRelease() {
   if (location.protocol === "file:") return;
@@ -20,41 +18,54 @@ async function showRelease() {
 }
 showRelease();
 
-if (filmReady) {
-  const watch = document.querySelector("#watch");
-  const dialog = document.querySelector("dialog");
-  const video = dialog.querySelector("video");
-  video.poster = "media/poster.jpg";
-  video.src = "media/ducky.mp4";
-  watch.href = video.src;
-  watch.setAttribute("aria-haspopup", "dialog");
-  watch.innerHTML = '<svg width="15" height="18" viewBox="0 0 15 18" aria-hidden="true"><path fill="currentColor" d="M1 1L14 9 1 17Z"/></svg> Watch the film';
-  watch.addEventListener("click", event => {
-    event.preventDefault();
-    dialog.showModal();
-    video.play().catch(() => {
-      if (video.error) dialog.querySelector("p").hidden = false;
-    });
-  });
-  dialog.addEventListener("cancel", () => video.pause());
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog || event.target.closest("button,a")) {
-      video.pause();
-      dialog.close();
-    }
-  });
-  dialog.addEventListener("close", () => {
-    if (dialog.open) return; // A second press can reopen it before close is dispatched.
-    video.pause();
-    if (location.hash === "#film") history.replaceState(null, "", location.pathname + location.search);
-  });
-  // Visitors arriving from the README get the poster. Playback needs a press.
-  function showPoster() {
-    if (location.hash === "#film" && !dialog.open) dialog.showModal();
+const dialog = document.querySelector("#film-player");
+const video = dialog.querySelector("video");
+const filmError = dialog.querySelector("p");
+const poster = dialog.querySelector(".play-film");
+
+function playFilm() {
+  poster.hidden = true;
+  video.hidden = false;
+  if (!video.hasAttribute("src") || video.error) {
+    filmError.hidden = true;
+    video.poster = "media/poster.jpg";
+    video.src = "media/ducky.mp4";
+    video.querySelector("track").src = "media/ducky.vtt";
   }
-  showPoster();
-  window.addEventListener("hashchange", showPoster);
+  if (!dialog.open) dialog.showModal();
+  else video.focus({preventScroll:true});
+  // Keep play in the user's click handler so mobile browsers allow sound.
+  video.play().catch(() => {
+    if (video.error) filmError.hidden = false;
+  });
 }
+document.querySelector("#watch").addEventListener("click", playFilm);
+poster.addEventListener("click", playFilm);
+video.addEventListener("error", () => { filmError.hidden = false; });
+dialog.addEventListener("cancel", () => video.pause());
+dialog.addEventListener("click", event => {
+  if (event.target === dialog || event.target.closest(".close-film,a")) {
+    video.pause();
+    dialog.close();
+  }
+});
+dialog.addEventListener("close", () => {
+  if (dialog.open) return;
+  video.pause();
+  if (location.hash === "#film") history.replaceState(null, "", location.pathname + location.search);
+});
+
+// A README link opens the poster. Only a press starts playback.
+function showPoster() {
+  if (location.hash !== "#film" || dialog.open) return;
+  video.hidden = true;
+  filmError.hidden = true;
+  poster.querySelector("img").src = "media/poster.jpg";
+  poster.hidden = false;
+  dialog.showModal();
+}
+showPoster();
+window.addEventListener("hashchange", showPoster);
 
 function openAnswer() {
   if (location.hash === "#first-start") document.querySelector("#first-start").open = true;
