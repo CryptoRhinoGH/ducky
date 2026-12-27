@@ -103,7 +103,19 @@ h1 {font-size:min(6.5vw,10.7svh,111px);letter-spacing:-.052em;line-height:1.02;t
 .voice {display:block;margin:.8em 0 .5em;font:720 clamp(17px,1.8vw,29px)/1.2 var(--round);letter-spacing:-.018em}
 .shortcut {display:flex;align-items:center;gap:.65em;font-size:clamp(14px,1.22vw,21px)}
 .shortcut kbd {font:650 1em system-ui;background:white;color:#421129;padding:.28em .65em;border-radius:.48em;box-shadow:0 4px #d5a3b6,0 6px 8px #43082444}
-.hear {font-weight:650;padding:.42em;text-decoration:underline;text-underline-offset:.18em}
+.hear {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.44em;
+  width:5.9em;min-width:5.9em;line-height:1.95;font-weight:720;border-radius:2em;
+  background:#ffed9c;color:#421129
+}
+.hear:before {content:"";width:.72em;height:.78em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.hear:after {content:"";position:absolute;inset:50% 0 auto;translate:0 -50%;height:max(100%,44px)}
+.hear:hover {background:#fff4c5}
+.hear:focus-visible {outline-color:white;outline-offset:3px}
+[data-speaking] .hear:before {clip-path:none;height:.72em;border-radius:.1em}
+.stage[data-speaking] kbd {animation:none;translate:0 4px;background:#ffdda1;box-shadow:0 1px #df9258}
+.stage[data-speaking] .heard .level path {animation:none;transform-origin:center}
+[data-phase=stopped] .heard .level {visibility:hidden}
 .intro p {margin:.85em 0 1em;font-size:clamp(18px,1.55vw,25px);line-height:1.44;max-width:21em;letter-spacing:-.01em;color:#fff}
 .intro .button {font-size:clamp(17px,1.35vw,21px);color:#44112b;background:#fff}
 .intro small {display:block;font-size:clamp(14px,1.08vw,16px);margin-top:16px;font-weight:500}

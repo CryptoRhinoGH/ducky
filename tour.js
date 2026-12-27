@@ -5,18 +5,6 @@
   const tabs = Array.from(tour.querySelectorAll(".dock button:not(.replay)"));
   const speech = tour.querySelector(".heard span");
   const hear = tour.querySelector(".hear");
-  const requestAudio = ""; // Local path to the spoken invoice request when available.
-  let voice;
-  if (requestAudio) {
-    hear.hidden = false;
-    hear.addEventListener("click", () => {
-      jump(0);
-      voice = new Audio(requestAudio);
-      voice.play().catch(error => {
-        if (error.name !== "AbortError") hear.hidden = true;
-      });
-    });
-  }
   const answer = tour.querySelector(".answer");
   const summary = tour.querySelector(".summary");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,6 +46,51 @@
   const count = stage.querySelector(".count");
   const pinned = () => tour.offsetHeight > stage.offsetHeight;
   const step = () => (tour.offsetHeight - stage.offsetHeight) / (jobs.length - 1);
+
+  // Word onsets in seconds and compressed RMS levels every 40 ms from invoices.m4a.
+  // Use the media clock so a pause or slow load never advances the demonstration.
+  const wordStarts = [.08, .36, .52, 1.30, 1.50, 1.56];
+  const levels = [
+    0,0,4,4,9,10,10,9,9,9,9,8,4,9,9,9,5,8,8,6,5,3,3,6,6,5,5,4,3,2,
+    0,0,5,9,8,4,6,7,7,5,5,1,6,8,9,5,3,5,4,5,4,4,3,1,2,1,0,0,0,0
+  ];
+  const bars = tour.querySelectorAll(".heard .level path");
+  const silentLead = 1800;
+  let voice;
+
+  function releaseKeys() {
+    if (!voice) return;
+    voice.pause();
+    voice = null;
+    stage.removeAttribute("data-speaking");
+    hear.textContent = "Hear it";
+    for (const bar of bars) bar.style.removeProperty("scale");
+  }
+
+  function stopVoice(message) {
+    releaseKeys();
+    cancelAnimationFrame(frame);
+    stage.dataset.phase = "stopped";
+    stage.dispatchEvent(new CustomEvent("gesture", {detail:0}));
+    for (const word of speech.children) word.style.opacity = 1;
+    summary.textContent = answer.textContent = message;
+  }
+
+  hear.hidden = false;
+  hear.addEventListener("click", () => {
+    if (voice) return stopVoice("Stopped.");
+    const clip = new Audio("media/invoices.m4a");
+    change(0, clip);
+    clip.onended = () => {
+      if (voice !== clip) return;
+      releaseKeys();
+      start = performance.now() - silentLead;
+    };
+    clip.onerror = () => {
+      if (voice === clip) stopVoice("Couldn’t play the request. Try again.");
+    };
+    clip.play().catch(clip.onerror);
+  });
 
   // The page's notch illustrates the background list. It never accepts
   // real commands. Stopping a row affects only this run of the demo.
@@ -175,10 +208,15 @@
     setTask(index, "stopped", "Stopped");
   }));
 
-  function change(index) {
+  function change(index, clip) {
     cancelAnimationFrame(frame);
     recording?.pause();
-    voice?.pause();
+    releaseKeys();
+    if (clip) {
+      voice = clip;
+      stage.setAttribute("data-speaking", "");
+      hear.textContent = "Stop";
+    }
     selected = index;
     count.textContent = (index + 1) + " of " + jobs.length;
     summary.textContent = "";
@@ -401,16 +439,24 @@
     const job = jobs[selected];
     const elapsed = now - start;
     // The first job gives the two keystrokes and spoken sentence a longer lead-in.
-    const listening = 1800;
     const time = selected === 0
-      ? .18 * clamp(elapsed / listening) + Math.max(0, elapsed - listening) / 3700
+      ? .18 * clamp(elapsed / silentLead) + Math.max(0, elapsed - silentLead) / 3700
       : elapsed / (selected === 3 ? 4600 : 3700);
-    const progress = reduce.matches ? 1 : clamp(time);
+    const progress = voice ? 0 : reduce.matches ? 1 : clamp(time);
     if (selected === 0) {
       speech.style.removeProperty("--unsaid");
-      const spoken = reduce.matches ? 1 : clamp((elapsed - 270) / (listening - 270));
+      const spoken = reduce.matches ? 1 : clamp((elapsed - 270) / (silentLead - 270));
+      const seconds = voice?.currentTime;
       for (let i = 0; i < speech.children.length; i++) {
-        speech.children[i].style.opacity = spoken > i / speech.children.length ? 1 : 0;
+        const heard = voice ? seconds >= wordStarts[i] : spoken > i / speech.children.length;
+        speech.children[i].style.opacity = heard ? 1 : 0;
+      }
+      if (voice && !reduce.matches) {
+        const sample = Math.floor(seconds / .04);
+        bars.forEach((bar, i) => {
+          const level = levels[sample + i - 2] || 0;
+          bar.style.scale = "1 " + (.12 + .1 * level);
+        });
       }
     } else speech.style.setProperty("--unsaid", 100 * (1 - clamp(progress * 5.5)) + "%");
     const next = progress < .18 ? "listening" : progress < .83 ? "working" : "done";
