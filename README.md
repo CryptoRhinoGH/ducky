@@ -4,7 +4,7 @@
 <h1 align="center">Ducky</h1>
 <p align="center"><strong>Say it. Ducky does it.</strong></p>
 
-Hold two keys and talk to your Mac. Press **Control and Option** together, say what you need and let go. Ducky lives in your Mac’s notch. It uses your Claude or ChatGPT plan to look at the app, page or file the job needs and do the work. You see the result and decide what to share.
+Hold two keys and talk to your Mac. Hold **Control and Option**, say what you need and let go. Or tap them once to start and again to finish. Ducky lives in your Mac’s notch. It uses your Claude or ChatGPT plan to look at the app, page or file the job needs and do the work. You see the result and decide what to share.
 
 <p align="center">
   <a href="https://cryptorhinogh.github.io/ducky/#film"><img src="media/poster.jpg" alt="Watch the film — Ducky pulls together a bakery’s Monday review" width="800"><br>▶ Watch the film · 1:18</a><br>
@@ -16,7 +16,7 @@ Ducky tries your connected accounts, files and Mac tools first, then apps or the
 - **Turn a pile of files into one sheet.** “Turn these invoices into a spreadsheet.” Ducky reads 40 invoice PDFs directly, puts dates, vendors, tax and amounts into columns, then charts spending by supplier.
 - **Compare web pages.** “Find a light laptop under $1,000 with 16 GB.” Ducky checks 20 tabs in the background and puts the lightest matches in a table with prices, weights and sources.
 - **Use an app with no export button.** “Get every customer into a spreadsheet.” Ducky clicks through the register on screen, reads all 240 records and copies each one into a row.
-- **Dictate while another job runs.** “Draft replies to my morning mail.” Ducky checks your inbox and prepares replies without sending them. Meanwhile, hold **fn** and speak to write in any text box.
+- **Dictate while another job runs.** “Draft replies to my morning mail.” Ducky checks your inbox and prepares replies without sending them. Meanwhile, tap or hold **fn + Control** and speak to write in any text box.
 
 Rest the pointer on the notch to see what’s running, check progress or stop a job. You can also tell Ducky how you like things done. Try “Keep my replies short.”
 
