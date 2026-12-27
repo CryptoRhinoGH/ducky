@@ -110,6 +110,9 @@ async function showRelease() {
       const script = document.querySelector("#read-script");
       script.href = "install.sh";
       script.hidden = false;
+      const settings = document.querySelector("#open-settings");
+      settings.href = "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security";
+      settings.hidden = false;
     }
   } catch {
     // Offline and incomplete releases keep the same Coming soon state.
