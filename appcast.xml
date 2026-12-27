@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Ducky</title><sparkle:bundleIdentifier>app.ducky</sparkle:bundleIdentifier><item><title>Ducky 1.0</title><sparkle:version>2</sparkle:version><sparkle:shortVersionString>1.0</sparkle:shortVersionString><sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion><enclosure sparkle:edSignature="mdjUw4rJUXKVK36pQwumwGgsRNPDCoSuDb7QQD1oumGeWkxVgBfifoOm4LWjcfxaJnjZine3P00wQ6gQRosoBA==" url="https://github.com/CryptoRhinoGH/ducky/releases/download/v1.0/Ducky.dmg" length="10474651" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
-edSignature: SJR7qhurf29QJkj9ADG0cxCgFpbBT6WMMIisWxfCocrqOxdfS6lQPoSboRlu+mE6gjMrFELviw/3ZWPNowXHAA==
-length: 945
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Ducky</title><sparkle:bundleIdentifier>app.ducky</sparkle:bundleIdentifier><item><title>Ducky 1.0.1</title><sparkle:version>3</sparkle:version><sparkle:shortVersionString>1.0.1</sparkle:shortVersionString><sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion><enclosure sparkle:edSignature="UMTWh2nB/BX/f/dzBHdcInxGtJg6wes4pyvubxI2C3KdsqUcGQn3Z4J5uJ5GeOUcoiSaRm91OR4LQ6QSoheUCA==" url="https://github.com/CryptoRhinoGH/ducky/releases/download/v1.0.1/Ducky.dmg" length="10481601" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
+edSignature: wepTUakcBDSgQoackxmOKSYXusih9eojuEFTnhE/odna6FkEWmI9AiOu4obpENb2lPgagCakt66jAXuAoReYCg==
+length: 951
 -->
