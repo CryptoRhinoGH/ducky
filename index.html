@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Ducky — A little helper in your Mac’s notch</title>
-  <meta name="description" content="Hold two keys and talk to your Mac. Ducky works in your Mac apps, on the web and in your files, using your Claude or ChatGPT plan.">
+  <title>Ducky — The assistant in your Mac’s notch</title>
+  <meta name="description" content="Talk to your Mac or type a request. Ducky is an assistant in your Mac’s notch that uses your apps, the web and your files to do the work with your Claude or ChatGPT plan.">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="page.js"></script>
@@ -14,100 +14,322 @@
   <script defer src="tour.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#ideas">Skip desktop examples</a>
-<section class="tour" id="get" aria-label="Install Ducky and see it at work">
-  <div class="stops" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="stage" id="examples" data-job="0">
-    <div class="desktop">
-    <header>
-      <a class="brand" href="#top"><img src="art/ducky.svg" alt="">Ducky</a>
-      <nav aria-label="Main"><a href="#notch">The notch</a><a href="#faq">FAQ</a><button id="watch" class="button" aria-haspopup="dialog" aria-controls="film-player">
-        <svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>Watch the film
-      </button><a class="button" href="#get">Get Ducky ↑</a></nav>
-    </header>
+<a class="skip" href="#examples">Skip to examples</a>
+<section class="splash" id="get" aria-labelledby="headline">
+  <header>
+    <a class="brand" href="#top"><img src="art/ducky.svg" alt="">Ducky</a>
+    <nav aria-label="Main"><a href="#notch">The notch</a><a href="#faq">FAQ</a><button id="watch" class="button" aria-haspopup="dialog" aria-controls="film-player">
+      <svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1L13 8 1 15Z"/></svg>Watch the film
+    </button></nav>
+  </header>
+  <div class="splash-body">
+    <div class="intro">
+      <h1 id="headline">Talk to your Mac.<br> <span>Ducky</span> does the work.</h1>
+      <p class="voice">Ducky is an assistant in your Mac’s notch that works with the Claude or ChatGPT plan you already have. Say what you want and it uses your apps, the web and your files to do it.</p>
+    </div>
+    <figure class="hero">
+      <div class="laptop" data-phase="listening">
+        <div class="screen" aria-hidden="true">
+          <div class="live-notch">
+            <div class="badge" aria-hidden="true"><img src="art/02-Listening.svg" alt=""><svg hidden viewBox="0 0 12 12" fill="white"></svg></div>
+            <span>Listening</span>
+            <svg class="level" viewBox="0 0 32 22" aria-hidden="true"><path d="M3 9v4"/><path d="M8 6v10"/><path d="M13 2v18"/><path d="M18 8v6"/><path d="M23 4v14"/><path d="M28 9v4"/></svg>
+          </div>
+          <svg id="ducky" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024"><g transform="translate(1024 0) scale(-1 1)"><g id="paddle" transform="translate(504 590) rotate(0) scale(1 1) translate(-504 -590)" opacity="1"><g id="duck" transform="" opacity="1"><defs><radialGradient id="f32" cx="0.35" cy="0.39" r="0.69"><stop offset="0" stop-color="#ffc3e1" stop-opacity="1"/><stop offset="0.24" stop-color="#ff76c5" stop-opacity="1"/><stop offset="0.5" stop-color="#ff349f" stop-opacity="1"/><stop offset="0.73" stop-color="#f01681" stop-opacity="1"/><stop offset="1" stop-color="#bd094a" stop-opacity="1"/></radialGradient></defs><g fill="url(#f32)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g><defs><radialGradient id="f33" cx="0.35" cy="0.5" r="0.27"><stop offset="0" stop-color="#a50040" stop-opacity="0.5"/><stop offset="1" stop-color="#b8063d" stop-opacity="0"/></radialGradient></defs><g fill="url(#f33)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g><defs><radialGradient id="f34" cx="0.25" cy="0.78" r="0.34"><stop offset="0" stop-color="#ffb7da" stop-opacity="0.85"/><stop offset="1" stop-color="#ff7cb6" stop-opacity="0"/></radialGradient></defs><g fill="url(#f34)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g><defs><radialGradient id="f35" cx="0.28" cy="0.3" r="0.306"><stop offset="0" stop-color="#ff9ed6" stop-opacity="0.63"/><stop offset="0.54" stop-color="#ff3a92" stop-opacity="0.69"/><stop offset="1" stop-color="#ed116c" stop-opacity="0"/></radialGradient></defs><g fill="url(#f35)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g></g><g id="breastLight" transform="" opacity="1"><path fill="#fff7fa" fill-rule="evenodd" d="M165 700C162 642 192 595 218 573Q237 560 235 578C198 619 181 659 177 695Q172 723 165 700Z" opacity="0.42"/><path fill="#fff6ed" fill-rule="evenodd" d="M853 451Q885 412 900 514Q887 450 853 451Z" opacity="0.5"/></g><g id="cast" transform="" opacity="0.65"><g id="brimShade" transform="" opacity="1"><path fill="#71133e" fill-rule="evenodd" d="M240 295Q329 283 586 365L595 411Q428 343 218 354Z" opacity="0.25"/></g></g><g id="wing" transform="translate(546 684) rotate(0) scale(1 1) translate(-546 -684)" opacity="1"><g id="featherShade" transform="" opacity="1"><path fill="#790047" fill-rule="evenodd" d="M455 705C439 869 789 848 847 639C774 760 538 799 455 705Z" opacity="0.25"/></g><g id="feather" transform="" opacity="1"><defs><radialGradient id="f36" cx="0.48" cy="0.2" r="0.84"><stop offset="0" stop-color="#ff9ad0" stop-opacity="1"/><stop offset="0.38" stop-color="#ff5fbf" stop-opacity="1"/><stop offset="0.68" stop-color="#f63094" stop-opacity="1"/><stop offset="1" stop-color="#d31368" stop-opacity="1"/></radialGradient></defs><g fill="url(#f36)" opacity="1"><path fill-rule="evenodd" d="M814 558C747 619 660 586 555 597C410 612 421 800 611 791C747 785 844 685 852 579Q855 518 814 558Z"/></g></g><g id="featherLight" transform="" opacity="1"><path fill="#ffeff9" fill-rule="evenodd" d="M467 681C474 554 687 665 833 553C710 690 529 559 467 681Z" opacity="0.65"/></g></g><g id="jaw" transform="translate(303 520) rotate(0) scale(1 1) translate(-303 -520)" opacity="1"><g id="chin" transform="" opacity="1"><defs><linearGradient id="f37" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#af2e04" stop-opacity="1"/><stop offset="0.49" stop-color="#b44307" stop-opacity="1"/><stop offset="0.7" stop-color="#ff8009" stop-opacity="1"/><stop offset="1" stop-color="#ffa718" stop-opacity="1"/></linearGradient></defs><g fill="url(#f37)" opacity="1"><path fill-rule="evenodd" d="M94 446C152 482 211 490 327 510C343 562 308 595 223 567C144 541 96 491 94 446Z"/></g></g></g><g id="beak" transform="" opacity="1"><defs><linearGradient id="f38" x1="0.56" y1="0.25" x2="0.65" y2="0.96"><stop offset="0" stop-color="#ffdd4a" stop-opacity="1"/><stop offset="0.44" stop-color="#ffac08" stop-opacity="1"/><stop offset="1" stop-color="#ff6100" stop-opacity="1"/></linearGradient></defs><g fill="url(#f38)" opacity="1"><path fill-rule="evenodd" d="M113 414C173 432 195 398 234 430C272 462 292 465 318 480C356 502 349 541 301 540C210 538 118 502 90 450Q63 399 113 414Z"/></g></g><g id="beakLight" transform="" opacity="1"><path fill="#fff6bf" fill-rule="evenodd" d="M107 430C162 461 200 410 241 455C188 425 167 471 107 430Z" opacity="0.81"/></g><g id="pupil" transform="translate(329 420) rotate(0) scale(1 1) translate(-329 -420)" opacity="1"><g id="eye" transform="" opacity="1"><defs><radialGradient id="f39" cx="0.33" cy="0.13" r="0.8"><stop offset="0" stop-color="#474059" stop-opacity="1"/><stop offset="0.5" stop-color="#170e23" stop-opacity="1"/><stop offset="1" stop-color="#0d0815" stop-opacity="1"/></radialGradient></defs><g fill="url(#f39)" opacity="1"><ellipse cx="329" cy="420" rx="40" ry="44"/></g><g fill="#ffffff" opacity="1"><ellipse cx="318.6" cy="405.92" rx="11" ry="11"/></g></g></g><g id="hat" transform="translate(394 294) rotate(0) scale(1 1) translate(-394 -294)" opacity="1"><g id="crown" transform="" opacity="1"><defs><radialGradient id="f40" cx="0.37" cy="0.23" r="0.7"><stop offset="0" stop-color="#ff618b" stop-opacity="1"/><stop offset="0.28" stop-color="#e70d50" stop-opacity="1"/><stop offset="0.59" stop-color="#bc003a" stop-opacity="1"/><stop offset="1" stop-color="#73032d" stop-opacity="1"/></radialGradient></defs><g fill="url(#f40)" opacity="1"><path fill-rule="evenodd" d="M220 288C236 193 261 81 371 120C446 146 466 118 514 155C550 181 558 244 570 333Z"/></g><defs><radialGradient id="f41" cx="0.76" cy="0.51" r="0.21"><stop offset="0" stop-color="#73002c" stop-opacity="0.64"/><stop offset="1" stop-color="#850025" stop-opacity="0"/></radialGradient></defs><g fill="url(#f41)" opacity="1"><path fill-rule="evenodd" d="M220 288C236 193 261 81 371 120C446 146 466 118 514 155C550 181 558 244 570 333Z"/></g><defs><linearGradient id="f42" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c0039" stop-opacity="1"/><stop offset="1" stop-color="#b7082e" stop-opacity="1"/></linearGradient></defs><g fill="url(#f42)" opacity="1"><path fill-rule="evenodd" d="M229 269L236 232Q405 209 555 269L564 313Q407 251 229 269Z"/></g></g><g id="hatLight" transform="" opacity="1"><path fill="#ffdfed" fill-rule="evenodd" d="M259 188Q282 106 348 123Q297 122 259 188Z" opacity="0.62"/></g><g id="brim" transform="" opacity="1"><defs><linearGradient id="f43" x1="0.3" y1="0.16" x2="0.26" y2="0.68"><stop offset="0" stop-color="#ff7199" stop-opacity="1"/><stop offset="0.26" stop-color="#f71958" stop-opacity="1"/><stop offset="0.65" stop-color="#bd0037" stop-opacity="1"/><stop offset="1" stop-color="#7b002c" stop-opacity="1"/></linearGradient></defs><g fill="url(#f43)" opacity="1"><path fill-rule="evenodd" d="M116 238C145 188 189 250 262 258C425 249 584 286 666 349C716 388 673 427 604 405C427 349 384 328 237 335C163 338 87 291 116 238Z"/></g></g><g id="rimLight" transform="" opacity="1"><path fill="#ffd4e2" fill-rule="evenodd" d="M132 238C192 231 221 291 320 271C438 257 572 308 625 333C416 256 344 304 225 269C185 255 160 234 132 238Z" opacity="0.48"/></g><g id="badge" transform="" opacity="1"><g transform="translate(58 0) scale(.8 1)"><g transform="translate(0 5)"><g fill="#780125" opacity="0.5"><path fill-rule="evenodd" d="M349.65 148.42Q351.51 145.28 352.56 148.78L357.69 165.92Q358.73 169.42 362.3 170.22L379.76 174.14Q383.32 174.94 380.31 177.02L365.6 187.19Q362.59 189.27 362.93 192.91L364.6 210.72Q364.94 214.36 362.03 212.14L347.81 201.29Q344.9 199.08 341.55 200.52L325.12 207.61Q321.77 209.06 322.98 205.61L328.9 188.73Q330.11 185.28 327.7 182.54L315.88 169.11Q313.47 166.36 317.12 166.45L335.01 166.87Q338.66 166.95 340.52 163.81Z"/></g></g><defs><linearGradient id="f44" x1="0.42" y1="0.14" x2="0.62" y2="0.9"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.5" stop-color="#f7fffe" stop-opacity="1"/><stop offset="1" stop-color="#a9c2e2" stop-opacity="1"/></linearGradient></defs><g fill="url(#f44)" opacity="1"><path fill-rule="evenodd" d="M349.65 148.42Q351.51 145.28 352.56 148.78L357.69 165.92Q358.73 169.42 362.3 170.22L379.76 174.14Q383.32 174.94 380.31 177.02L365.6 187.19Q362.59 189.27 362.93 192.91L364.6 210.72Q364.94 214.36 362.03 212.14L347.81 201.29Q344.9 199.08 341.55 200.52L325.12 207.61Q321.77 209.06 322.98 205.61L328.9 188.73Q330.11 185.28 327.7 182.54L315.88 169.11Q313.47 166.36 317.12 166.45L335.01 166.87Q338.66 166.95 340.52 163.81Z"/></g></g></g><g id="glint" transform="translate(353 159) scale(0.3)" opacity="0"><g id="shine" transform="" opacity="1"><path fill="#fffced" fill-rule="evenodd" d="M0 -48C5 -13 12 -5 41 0C12 6 5 12 0 48C-5 12 -12 6 -41 0C-12 -5 -5 -13 0 -48Z" opacity="1"/></g></g></g></g><g id="water" transform="translate(512 850) rotate(0) scale(0.7 0.65) translate(-512 -850)" opacity="0"><g id="splash" transform="" opacity="1"><path fill="#52dfda" fill-rule="evenodd" d="M49 824C110 849 157 851 234 829C311 807 350 803 438 829C501 848 552 846 607 829C712 796 742 810 818 830C894 850 938 846 980 828C1006 816 1025 851 993 868C934 899 870 902 801 878C728 852 696 855 629 876C541 904 477 896 411 875C338 851 291 865 244 879C145 908 87 889 34 861C15 848 24 813 49 824Z" opacity="1"/></g></g><g id="sprayA" transform="translate(950 724) rotate(0) scale(0.35 0.35) translate(-950 -687)" opacity="0"><g id="drop1" transform="" opacity="1"><path fill="#9ef6ff" fill-rule="evenodd" d="M924 696C942 657 975 649 985 669C996 695 954 710 925 716Q914 716 924 696Z" opacity="1"/></g></g><g id="sprayB" transform="translate(926 713) rotate(0) scale(0.35 0.35) translate(-926 -623)" opacity="0"><g id="drop2" transform="" opacity="1"><path fill="#63dfea" fill-rule="evenodd" d="M905 645C906 601 925 581 945 593C962 607 938 636 919 653Q905 664 905 645Z" opacity="1"/></g></g></g></svg>
+        </div>
+        <button class="toggle" aria-label="Pause notch animation" hidden></button>
+      </div>
+      <figcaption>Hold or tap <kbd>⌃ Control</kbd> + <kbd>⌥ Option</kbd> to talk, or type.</figcaption>
+    </figure>
+    <div class="installer">
+      <div class="install-label">
+        <span id="compatible">For Macs with an Apple chip · macOS 26</span>
+        <a id="read-script" hidden>Read what it does</a>
+      </div>
+      <div class="install-box">
+        <span id="pending">Coming soon</span>
+        <code id="install-line" hidden></code>
+        <button class="button" id="copy" aria-describedby="compatible" aria-live="polite" aria-controls="line-help" aria-expanded="false" disabled>Copy</button>
+      </div>
+      <div class="alternatives">
+        <svg class="curl" viewBox="0 0 92 54" fill="none" aria-hidden="true">
+          <defs><path id="pen" d="M7 5C3 32 37 49 50 26C59 9 29 12 32 32C35 51 58 50 84 32M66 31Q77 33 85 31Q81 38 75 46"/></defs>
+          <use href="#pen" stroke="#fff5ec" stroke-width="7"/><use href="#pen" stroke="#cd1258" stroke-width="3.8"/>
+        </svg>
+        <a id="download" aria-describedby="release" role="link" aria-disabled="true" aria-controls="zip-help" aria-expanded="false">or get the zip instead</a>
+        <span id="release">Coming soon</span>
+      </div>
+      <span class="copy-status" role="status"></span>
+    </div>
+    <section class="install-help" aria-label="Installation steps" tabindex="0" hidden>
+      <button type="button" class="back-demo">Back to Ducky <span aria-hidden="true">×</span></button>
+      <div id="line-help" hidden>
+        <h2>Install with one line</h2>
+        <ol>
+          <li><strong>Open Terminal.</strong>Press Command-Space, type <b>Terminal</b> and press Return.</li>
+          <li><strong>Paste the line.</strong>Press Command-V. If macOS blocks text from your browser, check the line and choose <b>Paste Anyway</b>.</li>
+          <li><strong>Press Return.</strong>Ducky opens when the installation finishes.</li>
+        </ol>
+        <p>The line gets the newest Ducky from our public GitHub, checks it, puts it in Applications and opens it. No password or questions. Use the same line to update Ducky.</p>
+      </div>
+      <div id="link-help" hidden>
+        <h2>Open the link on your Mac</h2>
+        <p>Send yourself the link, then open it on a Mac with an Apple chip and macOS 26. You can install Ducky there with one line or download the zip.</p>
+      </div>
+      <div id="zip-help" hidden>
+        <h2>Install from the zip</h2>
+        <a href="install.pdf">Open the one-page guide (PDF)</a>
+        <p>Ducky isn’t registered with Apple, so macOS warns you when you open it. Only continue if you trust where it came from.</p>
+        <ol>
+          <li><img src="art/install-move.png" width="254" height="126" loading="lazy" alt="Drag the Ducky app to the Applications folder."><strong>Move the app.</strong>In Downloads, open the zip, then the Ducky folder. Drag Ducky into Applications.</li>
+          <li><img src="art/install-done.png" width="254" height="126" loading="lazy" alt="The Ducky Not Opened alert with Done marked and Move to Trash crossed out."><strong>Click Done.</strong>Open Ducky in Applications. When macOS can’t verify it, choose <b>Done</b>. Don’t click Move to Trash.</li>
+          <li><img src="art/install-allow.png" width="254" height="126" loading="lazy" alt="Open Anyway in Privacy &amp; Security."><strong>Allow Ducky.</strong>In System Settings, select Privacy &amp; Security. Scroll down, click <b>Open Anyway</b> for Ducky and confirm.
+            <a id="open-settings" class="button" hidden>Open the right settings</a>
+          </li>
+          <li><img src="art/install-notch.png" width="254" height="126" loading="lazy" alt="The duck in the notch at the top of the screen."><strong>Find the duck.</strong>Ducky opens in the notch at the top of your screen.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+  <a id="next" href="#examples">See what you can ask <span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="tour" id="examples" tabindex="-1" aria-labelledby="examples-title">
+  <template id="notch-template">
     <div class="live-notch">
       <div class="notch-head">
-      <button class="peek" hidden aria-controls="tasks" aria-expanded="false" aria-label="Show simulated background jobs"></button>
-      <div class="heard"><div class="badge" aria-hidden="true"><img src="art/02-Listening.svg" alt=""><svg hidden viewBox="0 0 12 12" fill="white"></svg></div><b class="running" hidden></b><span>“Turn these invoices into a spreadsheet.”</span>
-        <svg class="level" viewBox="0 0 32 22" aria-hidden="true"><path d="M3 9v4"/><path d="M8 6v10"/><path d="M13 2v18"/><path d="M18 8v6"/><path d="M23 4v14"/><path d="M28 9v4"/></svg>
+        <button class="peek" aria-expanded="false" aria-label="Show simulated background jobs"></button>
+        <div class="heard"><div class="badge" aria-hidden="true"><img src="art/02-Listening.svg" alt=""><svg hidden viewBox="0 0 12 12" fill="white"></svg></div><b class="running" aria-hidden="true"></b><span></span>
+          <svg class="level" viewBox="0 0 32 22" aria-hidden="true"><path d="M3 9v4"/><path d="M8 6v10"/><path d="M13 2v18"/><path d="M18 8v6"/><path d="M23 4v14"/><path d="M28 9v4"/></svg>
+        </div>
+        <div class="answer"></div>
+        <span class="hint"><span>Click</span> for jobs</span>
       </div>
-      <div class="answer">40 PDFs. $9,600 plus $480 tax.</div>
-      <span class="hint" hidden><span>Hover</span> for jobs</span>
-      </div>
-      <div id="tasks" hidden>
+      <div class="tasks" hidden>
         <div class="task"><i></i><div><strong></strong><small></small></div><button>Stop</button></div>
         <div class="task"><i></i><div><strong>Sort invoices by month</strong><small></small></div><button>Stop</button></div>
         <div class="task waiting"><i aria-label="Needs you" role="img">✋︎</i><div><strong>Share the spreadsheet</strong><small>Send to the project team?</small></div><button>Stop</button></div>
         <div class="prompt">Ask, or say what to do</div>
       </div>
     </div>
-    <!-- Each job can take a local silent recording in data-video, or replace its windows with a picture. -->
-    <div class="workspace" aria-label="Illustrated examples" role="group">
-      <article class="job first" data-video="" data-result="40 PDFs. $9,600 plus $480 tax." aria-label="Turn these invoices into a spreadsheet.">
-        <div class="intro">
-          <h1>Say it.<br> <span>Ducky</span> does it.</h1>
-          <strong class="voice">Hold two keys and talk to your Mac to sort files, compare tabs or fill in a spreadsheet.</strong>
-          <div class="installer">
-            <div class="install-label">
-              <span id="compatible">For Macs with an Apple chip · macOS 26</span>
-              <a id="read-script" hidden>Read what it does</a>
+  </template>
+  <div class="stage">
+      <article class="job mail" aria-label="What’s new in my email?" data-result="Dinner at Jules’ on Friday. Your movie tickets arrived.">
+        <div class="ability">
+          <h2 id="examples-title">If you can do it on your Mac, <span>ask Ducky.</span></h2>
+          <h2>Catch up on your inbox.</h2>
+          <p>Ducky puts messages about the same plans together.</p>
+        </div>
+        <div class="workspace">
+          <div class="window mailbox">
+            <div class="bar"><b></b>Inbox · 3 new<span>•••</span></div>
+            <div class="messages">
+              <div><i>J</i><div><strong>Jules</strong>Friday dinner at my place?</div></div>
+              <div><i>M</i><div><strong>Moonlight Cinema</strong>Your tickets are attached</div></div>
+              <div><i>A</i><div><strong>Ari</strong>See you at Jules’ on Friday!</div></div>
             </div>
-            <div class="install-box">
-              <span id="pending">Coming soon</span>
-              <code id="install-line" hidden></code>
-              <button class="button" id="copy" aria-describedby="compatible" aria-live="polite" aria-controls="line-help" aria-expanded="false" disabled>Copy</button>
-            </div>
-            <div class="alternatives">
-              <svg class="curl" viewBox="0 0 92 54" fill="none" aria-hidden="true">
-                <defs><path id="pen" d="M7 5C3 32 37 49 50 26C59 9 29 12 32 32C35 51 58 50 84 32M66 31Q77 33 85 31Q81 38 75 46"/></defs>
-                <use href="#pen" stroke="#fff5ec" stroke-width="7"/><use href="#pen" stroke="#cd1258" stroke-width="3.8"/>
-              </svg>
-              <a id="download" aria-describedby="release" role="link" aria-disabled="true" aria-controls="zip-help" aria-expanded="false">or get the zip instead</a>
-              <span id="release">Coming soon</span>
-            </div>
-            <span class="copy-status" role="status"></span>
           </div>
-          <div class="shortcut">
-            <kbd>⌃ Control</kbd> + <kbd>⌥ Option</kbd>
-            <a id="next" href="#examples">Next job <span aria-hidden="true">↓</span></a>
+          <div class="window digest">
+            <div class="bar"><b></b>Today’s mail<span>•••</span></div>
+            <div class="plans">
+              <div data-show=".58"><strong>Friday dinner</strong>Jules is hosting. Ari’s coming too.</div>
+              <div data-show=".73"><strong>Movie tickets</strong>Moonlight Cinema sent your tickets.</div>
+            </div>
+          </div>
+          <img class="courier" src="art/ducky.svg" alt="">
+          <div class="post" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <p class="examples-note">These are just examples. Ducky works in any app. It asks before sending and never makes payments.</p>
+      </article>
+      <article class="job news" aria-label="What’s the top story on Hacker News?" data-result="Lea turned an old phone into a bird camera.">
+        <div class="ability">
+          <h2>Get the gist of a page.</h2>
+          <p>Ducky finds the top story and reads it for you.</p>
+        </div>
+        <div class="workspace">
+          <div class="window feed">
+            <div class="bar"><b></b>Hacker News<span>+</span></div>
+            <div class="stories">
+              <div><strong>My backyard bird camera</strong><small>418 points · Lea · 83 comments</small></div>
+              <div><strong>A tiny kiln for a tiny studio</strong><small>257 points · Joss · 46 comments</small></div>
+              <div><strong>Making a map of the night sky</strong><small>186 points · Cal · 31 comments</small></div>
+              <div><strong>How to draw a typeface</strong><small>145 points · Emi · 28 comments</small></div>
+              <div><strong>Living on a canal boat</strong><small>103 points · Nim · 19 comments</small></div>
+            </div>
+          </div>
+          <div class="window story">
+            <svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="152" fill="#ffdb9b"/>
+              <circle cx="302" cy="62" r="43" fill="#fff9d7"/>
+              <path fill="#e6a76a" d="M0 42Q70 45 165 111T400 64V152H0"/>
+              <path fill="#497269" d="M0 131Q80 63 200 114T400 80V152H0"/>
+              <path stroke="#513b43" stroke-width="9" fill="none" d="M80 159Q185 110 420 121"/>
+              <g class="finch">
+                <path stroke="#402d32" stroke-width="3" d="M206 100l-4 23m15-23 1 22"/>
+                <path fill="#1c394b" d="M180 83l-53-8 50 26"/>
+                <path fill="#f8f2dd" d="M246 61c-3 72-65 55-79 20l48-25"/>
+                <path fill="#e56627" d="M247 59q-2 45-37 40l-9-36q25-51 46-4"/>
+                <path fill="#24495c" d="M214 72q-4 38-62 9 50-18 55-33 25-31 41 10-27-15-34 14"/>
+                <circle cx="234" cy="60" r="4"/><path fill="#46282b" d="M246 57l17 6-17 4"/>
+              </g>
+              <path fill="#172d36" d="M0 0h84l30 27-70-14 31 48-44-24L0 80M400 152v-48l-58 48"/>
+            </svg>
+            <div><strong>My backyard bird camera</strong><p data-show=".64">Lea put an old phone by the feeder. It takes a photo whenever a bird lands.</p></div>
           </div>
         </div>
-        <section class="install-help" aria-label="Installation steps" tabindex="0" hidden>
-          <button type="button" class="back-demo">Back to Ducky <span aria-hidden="true">×</span></button>
-          <div id="line-help" hidden>
-            <h2>Install with one line</h2>
-            <ol>
-              <li><strong>Open Terminal.</strong>Press Command-Space, type <b>Terminal</b> and press Return.</li>
-              <li><strong>Paste the line.</strong>Press Command-V. If macOS blocks text from your browser, check the line and choose <b>Paste Anyway</b>.</li>
-              <li><strong>Press Return.</strong>Ducky opens when the installation finishes.</li>
-            </ol>
-            <p>The line gets the newest Ducky from our public GitHub, checks it, puts it in Applications and opens it. No password or questions. Use the same line to update Ducky.</p>
-          </div>
-          <div id="link-help" hidden>
-            <h2>Open the link on your Mac</h2>
-            <p>Send yourself the link, then open it on a Mac with an Apple chip and macOS 26. You can install Ducky there with one line or download the zip.</p>
-          </div>
-          <div id="zip-help" hidden>
-            <h2>Install from the zip</h2>
-            <a href="install.pdf">Open the one-page guide (PDF)</a>
-            <p>Ducky isn’t registered with Apple, so macOS warns you when you open it. Only continue if you trust where it came from.</p>
-            <ol>
-              <li><img src="art/install-move.png" width="254" height="126" loading="lazy" alt="Drag the Ducky app to the Applications folder."><strong>Move the app.</strong>In Downloads, open the zip, then the Ducky folder. Drag Ducky into Applications.</li>
-              <li><img src="art/install-done.png" width="254" height="126" loading="lazy" alt="The Ducky Not Opened alert with Done marked and Move to Trash crossed out."><strong>Click Done.</strong>Open Ducky in Applications. When macOS can’t verify it, choose <b>Done</b>. Don’t click Move to Trash.</li>
-              <li><img src="art/install-allow.png" width="254" height="126" loading="lazy" alt="Open Anyway in Privacy &amp; Security."><strong>Allow Ducky.</strong>In System Settings, select Privacy &amp; Security. Scroll down, click <b>Open Anyway</b> for Ducky and confirm.
-                <a id="open-settings" class="button" hidden>Open the right settings</a>
-              </li>
-              <li><img src="art/install-notch.png" width="254" height="126" loading="lazy" alt="The duck in the notch at the top of the screen."><strong>Find the duck.</strong>Ducky opens in the notch at the top of your screen.</li>
-            </ol>
-          </div>
-        </section>
-        <div class="expenses">
-          <div class="ability"><h2>Turn a pile of files into one sheet.</h2></div>
-          <div class="inputs" aria-hidden="true">
-            <div class="mascot">
-      <!-- Original layered SVG, inline so the gestures also work over file URLs. -->
-      <svg id="ducky" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024"><g id="paddle" transform="translate(504 590) rotate(0) scale(1 1) translate(-504 -590)" opacity="1"><g id="duck" transform="" opacity="1"><defs><radialGradient id="f32" cx="0.35" cy="0.39" r="0.69"><stop offset="0" stop-color="#ffc3e1" stop-opacity="1"/><stop offset="0.24" stop-color="#ff76c5" stop-opacity="1"/><stop offset="0.5" stop-color="#ff349f" stop-opacity="1"/><stop offset="0.73" stop-color="#f01681" stop-opacity="1"/><stop offset="1" stop-color="#bd094a" stop-opacity="1"/></radialGradient></defs><g fill="url(#f32)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g><defs><radialGradient id="f33" cx="0.35" cy="0.5" r="0.27"><stop offset="0" stop-color="#a50040" stop-opacity="0.5"/><stop offset="1" stop-color="#b8063d" stop-opacity="0"/></radialGradient></defs><g fill="url(#f33)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g><defs><radialGradient id="f34" cx="0.25" cy="0.78" r="0.34"><stop offset="0" stop-color="#ffb7da" stop-opacity="0.85"/><stop offset="1" stop-color="#ff7cb6" stop-opacity="0"/></radialGradient></defs><g fill="url(#f34)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g><defs><radialGradient id="f35" cx="0.28" cy="0.3" r="0.306"><stop offset="0" stop-color="#ff9ed6" stop-opacity="0.63"/><stop offset="0.54" stop-color="#ff3a92" stop-opacity="0.69"/><stop offset="1" stop-color="#ed116c" stop-opacity="0"/></radialGradient></defs><g fill="url(#f35)" opacity="1"><path fill-rule="evenodd" d="M210 526C147 367 217 250 367 249C543 248 648 355 600 497C695 549 793 503 858 437C912 382 934 516 921 623C898 818 734 870 482 870C289 870 177 827 153 731C131 644 158 568 210 526Z"/></g></g><g id="breastLight" transform="" opacity="1"><path fill="#fff7fa" fill-rule="evenodd" d="M165 700C162 642 192 595 218 573Q237 560 235 578C198 619 181 659 177 695Q172 723 165 700Z" opacity="0.42"/><path fill="#fff6ed" fill-rule="evenodd" d="M853 451Q885 412 900 514Q887 450 853 451Z" opacity="0.5"/></g><g id="cast" transform="" opacity="0.65"><g id="brimShade" transform="" opacity="1"><path fill="#71133e" fill-rule="evenodd" d="M240 295Q329 283 586 365L595 411Q428 343 218 354Z" opacity="0.25"/></g></g><g id="wing" transform="translate(546 684) rotate(0) scale(1 1) translate(-546 -684)" opacity="1"><g id="featherShade" transform="" opacity="1"><path fill="#790047" fill-rule="evenodd" d="M455 705C439 869 789 848 847 639C774 760 538 799 455 705Z" opacity="0.25"/></g><g id="feather" transform="" opacity="1"><defs><radialGradient id="f36" cx="0.48" cy="0.2" r="0.84"><stop offset="0" stop-color="#ff9ad0" stop-opacity="1"/><stop offset="0.38" stop-color="#ff5fbf" stop-opacity="1"/><stop offset="0.68" stop-color="#f63094" stop-opacity="1"/><stop offset="1" stop-color="#d31368" stop-opacity="1"/></radialGradient></defs><g fill="url(#f36)" opacity="1"><path fill-rule="evenodd" d="M814 558C747 619 660 586 555 597C410 612 421 800 611 791C747 785 844 685 852 579Q855 518 814 558Z"/></g></g><g id="featherLight" transform="" opacity="1"><path fill="#ffeff9" fill-rule="evenodd" d="M467 681C474 554 687 665 833 553C710 690 529 559 467 681Z" opacity="0.65"/></g></g><g id="jaw" transform="translate(303 520) rotate(0) scale(1 1) translate(-303 -520)" opacity="1"><g id="chin" transform="" opacity="1"><defs><linearGradient id="f37" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#af2e04" stop-opacity="1"/><stop offset="0.49" stop-color="#b44307" stop-opacity="1"/><stop offset="0.7" stop-color="#ff8009" stop-opacity="1"/><stop offset="1" stop-color="#ffa718" stop-opacity="1"/></linearGradient></defs><g fill="url(#f37)" opacity="1"><path fill-rule="evenodd" d="M94 446C152 482 211 490 327 510C343 562 308 595 223 567C144 541 96 491 94 446Z"/></g></g></g><g id="beak" transform="" opacity="1"><defs><linearGradient id="f38" x1="0.56" y1="0.25" x2="0.65" y2="0.96"><stop offset="0" stop-color="#ffdd4a" stop-opacity="1"/><stop offset="0.44" stop-color="#ffac08" stop-opacity="1"/><stop offset="1" stop-color="#ff6100" stop-opacity="1"/></linearGradient></defs><g fill="url(#f38)" opacity="1"><path fill-rule="evenodd" d="M113 414C173 432 195 398 234 430C272 462 292 465 318 480C356 502 349 541 301 540C210 538 118 502 90 450Q63 399 113 414Z"/></g></g><g id="beakLight" transform="" opacity="1"><path fill="#fff6bf" fill-rule="evenodd" d="M107 430C162 461 200 410 241 455C188 425 167 471 107 430Z" opacity="0.81"/></g><g id="pupil" transform="translate(329 420) rotate(0) scale(1 1) translate(-329 -420)" opacity="1"><g id="eye" transform="" opacity="1"><defs><radialGradient id="f39" cx="0.33" cy="0.13" r="0.8"><stop offset="0" stop-color="#474059" stop-opacity="1"/><stop offset="0.5" stop-color="#170e23" stop-opacity="1"/><stop offset="1" stop-color="#0d0815" stop-opacity="1"/></radialGradient></defs><g fill="url(#f39)" opacity="1"><ellipse cx="329" cy="420" rx="40" ry="44"/></g><g fill="#ffffff" opacity="1"><ellipse cx="318.6" cy="405.92" rx="11" ry="11"/></g></g></g><g id="hat" transform="translate(394 294) rotate(0) scale(1 1) translate(-394 -294)" opacity="1"><g id="crown" transform="" opacity="1"><defs><radialGradient id="f40" cx="0.37" cy="0.23" r="0.7"><stop offset="0" stop-color="#ff618b" stop-opacity="1"/><stop offset="0.28" stop-color="#e70d50" stop-opacity="1"/><stop offset="0.59" stop-color="#bc003a" stop-opacity="1"/><stop offset="1" stop-color="#73032d" stop-opacity="1"/></radialGradient></defs><g fill="url(#f40)" opacity="1"><path fill-rule="evenodd" d="M220 288C236 193 261 81 371 120C446 146 466 118 514 155C550 181 558 244 570 333Z"/></g><defs><radialGradient id="f41" cx="0.76" cy="0.51" r="0.21"><stop offset="0" stop-color="#73002c" stop-opacity="0.64"/><stop offset="1" stop-color="#850025" stop-opacity="0"/></radialGradient></defs><g fill="url(#f41)" opacity="1"><path fill-rule="evenodd" d="M220 288C236 193 261 81 371 120C446 146 466 118 514 155C550 181 558 244 570 333Z"/></g><defs><linearGradient id="f42" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c0039" stop-opacity="1"/><stop offset="1" stop-color="#b7082e" stop-opacity="1"/></linearGradient></defs><g fill="url(#f42)" opacity="1"><path fill-rule="evenodd" d="M229 269L236 232Q405 209 555 269L564 313Q407 251 229 269Z"/></g></g><g id="hatLight" transform="" opacity="1"><path fill="#ffdfed" fill-rule="evenodd" d="M259 188Q282 106 348 123Q297 122 259 188Z" opacity="0.62"/></g><g id="brim" transform="" opacity="1"><defs><linearGradient id="f43" x1="0.3" y1="0.16" x2="0.26" y2="0.68"><stop offset="0" stop-color="#ff7199" stop-opacity="1"/><stop offset="0.26" stop-color="#f71958" stop-opacity="1"/><stop offset="0.65" stop-color="#bd0037" stop-opacity="1"/><stop offset="1" stop-color="#7b002c" stop-opacity="1"/></linearGradient></defs><g fill="url(#f43)" opacity="1"><path fill-rule="evenodd" d="M116 238C145 188 189 250 262 258C425 249 584 286 666 349C716 388 673 427 604 405C427 349 384 328 237 335C163 338 87 291 116 238Z"/></g></g><g id="rimLight" transform="" opacity="1"><path fill="#ffd4e2" fill-rule="evenodd" d="M132 238C192 231 221 291 320 271C438 257 572 308 625 333C416 256 344 304 225 269C185 255 160 234 132 238Z" opacity="0.48"/></g><g id="badge" transform="" opacity="1"><g transform="translate(58 0) scale(.8 1)"><g transform="translate(0 5)"><g fill="#780125" opacity="0.5"><path fill-rule="evenodd" d="M349.65 148.42Q351.51 145.28 352.56 148.78L357.69 165.92Q358.73 169.42 362.3 170.22L379.76 174.14Q383.32 174.94 380.31 177.02L365.6 187.19Q362.59 189.27 362.93 192.91L364.6 210.72Q364.94 214.36 362.03 212.14L347.81 201.29Q344.9 199.08 341.55 200.52L325.12 207.61Q321.77 209.06 322.98 205.61L328.9 188.73Q330.11 185.28 327.7 182.54L315.88 169.11Q313.47 166.36 317.12 166.45L335.01 166.87Q338.66 166.95 340.52 163.81Z"/></g></g><defs><linearGradient id="f44" x1="0.42" y1="0.14" x2="0.62" y2="0.9"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.5" stop-color="#f7fffe" stop-opacity="1"/><stop offset="1" stop-color="#a9c2e2" stop-opacity="1"/></linearGradient></defs><g fill="url(#f44)" opacity="1"><path fill-rule="evenodd" d="M349.65 148.42Q351.51 145.28 352.56 148.78L357.69 165.92Q358.73 169.42 362.3 170.22L379.76 174.14Q383.32 174.94 380.31 177.02L365.6 187.19Q362.59 189.27 362.93 192.91L364.6 210.72Q364.94 214.36 362.03 212.14L347.81 201.29Q344.9 199.08 341.55 200.52L325.12 207.61Q321.77 209.06 322.98 205.61L328.9 188.73Q330.11 185.28 327.7 182.54L315.88 169.11Q313.47 166.36 317.12 166.45L335.01 166.87Q338.66 166.95 340.52 163.81Z"/></g></g></g><g id="glint" transform="translate(353 159) scale(0.3)" opacity="0"><g id="shine" transform="" opacity="1"><path fill="#fffced" fill-rule="evenodd" d="M0 -48C5 -13 12 -5 41 0C12 6 5 12 0 48C-5 12 -12 6 -41 0C-12 -5 -5 -13 0 -48Z" opacity="1"/></g></g></g></g><g id="water" transform="translate(512 850) rotate(0) scale(0.7 0.65) translate(-512 -850)" opacity="0"><g id="splash" transform="" opacity="1"><path fill="#52dfda" fill-rule="evenodd" d="M49 824C110 849 157 851 234 829C311 807 350 803 438 829C501 848 552 846 607 829C712 796 742 810 818 830C894 850 938 846 980 828C1006 816 1025 851 993 868C934 899 870 902 801 878C728 852 696 855 629 876C541 904 477 896 411 875C338 851 291 865 244 879C145 908 87 889 34 861C15 848 24 813 49 824Z" opacity="1"/></g></g><g id="sprayA" transform="translate(950 724) rotate(0) scale(0.35 0.35) translate(-950 -687)" opacity="0"><g id="drop1" transform="" opacity="1"><path fill="#9ef6ff" fill-rule="evenodd" d="M924 696C942 657 975 649 985 669C996 695 954 710 925 716Q914 716 924 696Z" opacity="1"/></g></g><g id="sprayB" transform="translate(926 713) rotate(0) scale(0.35 0.35) translate(-926 -623)" opacity="0"><g id="drop2" transform="" opacity="1"><path fill="#63dfea" fill-rule="evenodd" d="M905 645C906 601 925 581 945 593C962 607 938 636 919 653Q905 664 905 645Z" opacity="1"/></g></g></svg>
+      </article>
+      <article class="job web" aria-label="Find a light laptop under $1,000 with 16 GB." data-result="20 tabs checked. Finch is lightest.">
+        <div class="ability">
+          <h2>Compare web pages.</h2>
+          <p>Ducky reads 20 tabs in the background and ranks the lightest matches.</p>
+        </div>
+        <div class="workspace">
+          <div class="window browser">
+            <div class="bar"><b></b>Laptop search · <span class="tally">20 tabs</span><span>+</span></div>
+            <div class="tabs" aria-hidden="true"></div>
+            <div class="journey">
+              <small>16 GB MEMORY · 512 GB SSD</small>
+              <h2>Finch 13</h2>
+              <div class="route"><strong>$949</strong><i></i><strong>2.2 lb</strong></div>
+              <div class="stations"><span>Price</span><span>Weight</span></div>
+              <div class="ticket">Source <strong>Finch Computers</strong></div>
             </div>
+          </div>
+          <div class="window comparison" data-show=".22">
+            <div class="bar"><b></b>Top 3 of 20 tabs<span>•••</span></div>
+            <div class="list">
+              <div><small>SOURCE</small><small>PRICE</small><small>WEIGHT</small></div>
+              <div data-show=".32"><strong>Finch 13<small>finch.example</small></strong><strong>$949</strong><span>2.2 lb</span></div>
+              <div data-show=".48"><strong>Brook 14<small>brook.example</small></strong><strong>$899</strong><span>2.6 lb</span></div>
+              <div data-show=".65"><strong>Loft 14<small>loft.example</small></strong><strong>$799</strong><span>3.1 lb</span></div>
+            </div>
+            <p data-show=".76">All three have 16 GB. Finch weighs the least.</p>
+          </div>
+        </div>
+      </article>
+      <article class="job files" aria-label="Sort my Downloads by file type." data-result="I made three folders in Downloads.">
+        <div class="ability">
+          <h2>Put files in their place.</h2>
+          <p>Ducky groups your photos, PDFs and videos by type.</p>
+        </div>
+        <div class="workspace">
+          <div class="window downloads">
+            <div class="bar"><b></b>Downloads<span>•••</span></div>
+            <div class="shelf">
+              <div><div class="folder"></div><strong>Photos</strong><span>Cabin.jpg</span>
+                <svg viewBox="0 0 96 80" aria-hidden="true"><rect x="3" y="3" width="90" height="74" rx="6" fill="#fff" stroke="#ccc"/><path fill="#acdff0" d="M9 9h78v57H9z"/><circle cx="68" cy="23" r="10" fill="#fffacc"/><path fill="#419587" d="M9 45l22-28 35 33 21-19v35H9"/><path fill="#ffc875" d="M30 42h33v21H30z"/><path fill="#a54a34" d="M22 43l24-18 25 18zM43 49h8v14h-8"/></svg>
+              </div>
+              <div><div class="folder"></div><strong>PDFs</strong><span>Train ticket.pdf</span>
+                <svg viewBox="0 0 96 80" aria-hidden="true"><path fill="#fff" stroke="#ccc" d="M20 2h40l16 16v60H20Z"/><path fill="#ffc3c3" d="M60 2v16h16"/><rect fill="#d83a49" x="13" y="25" width="55" height="26" rx="4"/><text x="21" y="44" fill="white" font-size="19" font-weight="bold">PDF</text><path stroke="#777" d="M29 59h38m-38 7h29"/></svg>
+              </div>
+              <div><div class="folder"></div><strong>Videos</strong><span>Lake.mov</span>
+                <svg viewBox="0 0 96 80" aria-hidden="true"><rect x="2" y="7" width="92" height="66" rx="8" fill="#222"/><path fill="#f5ab89" d="M6 15h84v50H6z"/><path fill="#493d75" d="M6 46l21-16 20 12 22-16 21 16v23H6"/><path fill="#639dbf" d="M6 46h84v19H6"/><circle cx="48" cy="40" r="16" fill="#141631ab"/><path fill="white" d="M43 31l14 9-14 9z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="job camping" aria-label="Turn my camping notes into reminders." data-result="I added three reminders to your Camping list.">
+        <div class="ability">
+          <h2>Turn notes into a checklist.</h2>
+          <p>Ducky picks out the tasks and adds them to Reminders.</p>
+        </div>
+        <div class="workspace">
+          <div class="window pad">
+            <div class="bar"><b></b>Notes<span>•••</span></div>
+            <div class="lines">
+              <strong>Camping trip</strong>
+              <span>Borrow a tent from Jo</span>
+              <span>Pick up firewood</span>
+              <span>Charge the lantern</span>
+            </div>
+          </div>
+          <div class="window reminders">
+            <div class="bar"><b></b>Reminders<span>+</span></div>
+            <div class="checklist">
+              <strong>Camping <span>3</span></strong>
+              <div>Borrow Jo’s tent</div>
+              <div>Pick up firewood</div>
+              <div>Charge the lantern</div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="job register" aria-label="Get every customer into a spreadsheet." data-result="240 records copied. No export needed.">
+        <div class="ability">
+          <h2>Use apps that can’t export.</h2>
+          <p>Ducky clicks through all 240 records and types them into a sheet.</p>
+        </div>
+        <div class="workspace">
+          <div class="window source">
+            <div class="bar"><b></b>Customer register<span>•••</span></div>
+            <div class="record">
+              <div class="controls"><span>‹ Previous</span><strong>240 of 240</strong><span>Next ›</span></div>
+              <div class="index-grid" aria-hidden="true"></div>
+              <div class="fields">
+                <div>Account<strong>Studio Ash</strong></div>
+                <div>City<strong>Portland</strong></div>
+                <div>Terms<strong>Net 30</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="window export" data-show=".28">
+            <div class="bar"><b></b>Customer list<span>•••</span></div>
+            <table aria-label="Customer records">
+              <colgroup><col style="width:12%"><col style="width:34%"><col style="width:29%"><col style="width:25%"></colgroup>
+              <thead><tr><td></td><td>A</td><td>B</td><td>C</td></tr></thead>
+              <tbody>
+                <tr><td>1</td><th>Account</th><th>City</th><th>Terms</th></tr>
+              </tbody>
+              <tbody class="ledger"></tbody>
+            </table>
+            <p><span class="tally">240 of 240 records</span></p>
+          </div>
+          <svg class="pointer" aria-hidden="true" viewBox="0 0 32 40"><path fill="#19121f" stroke="white" stroke-linejoin="round" stroke-width="2" d="M2 2L28 24L17 25L24 35L18 38L11 27L3 35Z"/></svg>
+        </div>
+      </article>
+      <article class="job peak" aria-label="Check my calendar and draft replies." data-result="36 emails. 3 drafts. None sent.">
+        <div class="ability">
+          <h2>Find time and draft replies.</h2>
+          <p>Ducky checks Calendar and drafts replies while you dictate.</p>
+        </div>
+        <div class="workspace">
+          <div class="window inbox">
+            <div class="bar"><b></b>Inbox · 36 messages<span>•••</span></div>
+            <div class="threads">
+              <div>Proof approval <span data-show=".33">Draft</span></div>
+              <div>Revised estimate <span data-show=".49">Draft</span></div>
+              <div>Press check <span data-show=".73">Draft</span></div>
+            </div>
+            <div class="calendar" data-show=".51">Thu 12 <span>2 pm · Free</span></div>
+          </div>
+          <div class="window draft" data-show=".32">
+            <div class="bar"><b></b>Mail · Drafts<span>•••</span></div>
+            <div class="letter">
+              <strong>Re: Press check</strong>
+              <p>Thursday at two works for the press check. Please bring the cover proof.</p>
+              <div class="saved" data-show=".8">Saved in Drafts · Not sent</div>
+            </div>
+          </div>
+          <div class="window notes">
+            <div class="bar"><b></b>Notes<span>•••</span></div>
+            <div class="notepaper">
+              <h2>Print notes</h2>
+              <div class="dictation">fn + option · Dictation</div>
+              <p data-type="Bring both cover designs to the press check."></p>
+            </div>
+          </div>
+          <p class="preference">Ducky remembers “Keep my replies short.”</p>
+        </div>
+      </article>
+      <article class="job expenses" data-result="40 PDFs. $9,600 plus $480 tax." aria-label="Turn these invoices into a spreadsheet.">
+        <div class="ability">
+          <h2>Turn a pile of files into one sheet.</h2>
+          <p>Ducky reads 40 PDFs and adds up what you spent with each supplier.</p>
+        </div>
+        <div class="workspace">
+          <div class="inputs" aria-hidden="true">
+            <img class="mascot" src="art/ducky.svg" alt="">
             <div class="pile"></div>
           </div>
           <div class="stream" aria-hidden="true"></div>
@@ -130,109 +352,20 @@
           </div>
         </div>
       </article>
-      <article hidden class="job web" data-video="" aria-label="Find a light laptop under $1,000 with 16 GB." data-result="20 tabs checked. Finch is lightest.">
-        <div class="ability">
-          <h2>Compare web pages.</h2>
-          <p>Ducky reads 20 tabs in the background and ranks the lightest matches.</p>
-        </div>
-        <div class="window browser">
-          <div class="bar"><b></b>Laptop search · <span class="tally">20 tabs</span><span>+</span></div>
-          <div class="tabs" aria-hidden="true"></div>
-          <div class="journey">
-            <small>16 GB MEMORY · 512 GB SSD</small>
-            <h2>Finch 13</h2>
-            <div class="route"><strong>$949</strong><i></i><strong>2.2 lb</strong></div>
-            <div class="stations"><span>Price</span><span>Weight</span></div>
-            <div class="ticket">Source <strong>Finch Computers</strong></div>
-          </div>
-        </div>
-        <div class="window comparison" data-show=".22">
-          <div class="bar"><b></b>Top 3 of 20 tabs<span>•••</span></div>
-          <div class="list">
-            <div><small>SOURCE</small><small>PRICE</small><small>WEIGHT</small></div>
-            <div data-show=".32"><strong>Finch 13<small>finch.example</small></strong><strong>$949</strong><span>2.2 lb</span></div>
-            <div data-show=".48"><strong>Brook 14<small>brook.example</small></strong><strong>$899</strong><span>2.6 lb</span></div>
-            <div data-show=".65"><strong>Loft 14<small>loft.example</small></strong><strong>$799</strong><span>3.1 lb</span></div>
-          </div>
-          <p data-show=".76">All three have 16 GB. Finch weighs the least.</p>
-        </div>
-      </article>
-      <article hidden class="job register" data-video="" aria-label="Get every customer into a spreadsheet." data-result="240 records copied. No export needed.">
-        <div class="ability">
-          <h2>Use apps that can’t export.</h2>
-          <p>Ducky takes the screen, clicks through each record and types it into a sheet.</p>
-        </div>
-        <div class="window source">
-          <div class="bar"><b></b>Customer register<span>•••</span></div>
-          <div class="record">
-            <div class="controls"><span>‹ Previous</span><strong>240 of 240</strong><span>Next ›</span></div>
-            <div class="index-grid" aria-hidden="true"></div>
-            <div class="fields">
-              <div>Account<strong>Studio Ash</strong></div>
-              <div>City<strong>Portland</strong></div>
-              <div>Terms<strong>Net 30</strong></div>
-            </div>
-          </div>
-        </div>
-        <div class="window export" data-show=".28">
-          <div class="bar"><b></b>Customer list<span>•••</span></div>
-          <table aria-label="Customer records">
-            <colgroup><col style="width:12%"><col style="width:34%"><col style="width:29%"><col style="width:25%"></colgroup>
-            <thead><tr><td></td><td>A</td><td>B</td><td>C</td></tr></thead>
-            <tbody>
-              <tr><td>1</td><th>Account</th><th>City</th><th>Terms</th></tr>
-            </tbody>
-            <tbody class="ledger"></tbody>
-          </table>
-          <p><span class="tally">240 of 240 records</span></p>
-        </div>
-      </article>
-      <article hidden class="job peak" data-video="" aria-label="Draft replies to my morning mail." data-result="36 emails. 3 drafts. None sent.">
-        <div class="ability">
-          <h2>Dictate while Ducky works.</h2>
-          <p>Ducky drafts replies in the background as you speak into Notes.</p>
-        </div>
-        <div class="window inbox">
-          <div class="bar"><b></b>Inbox · 36 messages<span>•••</span></div>
-          <div class="threads">
-            <div>Proof approval <span data-show=".33">Draft</span></div>
-            <div>Revised estimate <span data-show=".49">Draft</span></div>
-            <div>Press check <span data-show=".73">Draft</span></div>
-          </div>
-        </div>
-        <div class="window draft" data-show=".32">
-          <div class="bar"><b></b>Mail · Drafts<span>•••</span></div>
-          <div class="letter">
-            <strong>Re: Press check</strong>
-            <p>Thursday at two works for the press check. Please bring the cover proof.</p>
-            <div class="saved" data-show=".8">Saved in Drafts · Not sent</div>
-          </div>
-        </div>
-        <div class="window notes">
-          <div class="bar"><b></b>Notes<span>•••</span></div>
-          <div class="notepaper">
-            <h2>Research notes</h2>
-            <div class="dictation">fn + control · Dictation</div>
-            <p data-type="Compare battery life next. Check which laptops charge over USB-C."></p>
-          </div>
-        </div>
-        <p class="preference">Ducky remembers “Keep my replies short.”</p>
-      </article>
-      <svg class="pointer" aria-hidden="true" viewBox="0 0 32 40"><path fill="#19121f" stroke="white" stroke-linejoin="round" stroke-width="2" d="M2 2L28 24L17 25L24 35L18 38L11 27L3 35Z"/></svg>
-    </div>
-    <svg class="hover-pointer" hidden aria-hidden="true" viewBox="0 0 32 40"><path fill="#19121f" stroke="white" stroke-linejoin="round" stroke-width="2" d="M2 2L28 24L17 25L24 35L18 38L11 27L3 35Z"/></svg>
-    <div class="summary" role="status"></div>
-    <div class="demo-label"><span class="sim-label">Simulated · </span><span class="count">1 of 4</span><span class="scroll-cue"> ↓</span></div>
-    <div class="dock" role="group" aria-label="Choose an example">
-      <button aria-pressed="true"><i class="chart-icon"></i>Invoices</button>
-      <button aria-pressed="false"><i class="web-icon"></i>Laptops</button>
-      <button aria-pressed="false"><i class="notes-icon"></i>Records</button>
-      <button aria-pressed="false"><i class="letter-icon"></i>Mail</button>
-      <button class="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></svg>Replay</button>
-    </div>
-    <a class="more" href="#ideas">More ideas ↓</a>
-    </div>
   </div>
+  <template id="rail-template">
+      <div class="rail">
+        <span>Simulation · <span class="count"></span></span>
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <button class="replay" aria-label="Replay example" title="Replay">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></svg>
+        </button>
+        <button class="prev" aria-label="Previous example">↑</button>
+        <button class="next" aria-label="Next example">↓</button>
+        <a href="#how">Skip tour</a>
+      </div>
+  </template>
+  <div class="summary" role="status" aria-atomic="true"></div>
 </section>
 <dialog id="film-player" aria-label="Ducky in action">
   <button class="close-film" aria-label="Close film">×</button>
@@ -249,7 +382,7 @@
 <div class="rest">
 <main>
   <section class="method wrap" aria-labelledby="how">
-    <h2 id="how">Ducky looks for the shortest way<span>.</span></h2>
+    <h2 id="how" tabindex="-1">Ducky looks for the shortest way<span>.</span></h2>
     <ol>
       <li><strong>Directly, if it can.</strong> Ducky uses your connected accounts, files or Mac tools. No clicks needed.</li>
       <li><strong>Then in the background.</strong> If it needs an app or browser, Ducky tries to work there while you carry on.</li>
@@ -273,7 +406,7 @@
         <button aria-pressed="false" data-answer="The table has fees, deadlines and a link to each college. The first deadline is March 1."><small>Compare web pages</small>“Compare fees and deadlines at these six colleges.”</button>
         <button aria-pressed="false" data-answer="I sorted the policies by year and made a PDF for each year."><small>Organize files</small>“Turn our insurance paperwork into one PDF per year.”</button>
         <button aria-pressed="false" data-answer="I checked Calendar and drafted three replies with times you’re free. Nothing sent."><small>Mail and Calendar</small>“Find time for these interviews and draft the replies.”</button>
-        <button aria-pressed="false" data-answer="I typed your words into the open document, right where you left the cursor."><small>Tap or hold fn + control to dictate in any text box</small>“The second study found no change in rainfall.”</button>
+        <button aria-pressed="false" data-answer="I typed your words into the open document, right where you left the cursor."><small>Tap or hold fn + option to dictate in any text box</small>“The second study found no change in rainfall.”</button>
         <button aria-pressed="false" data-answer="Your one-page summary is ready. I’m still sorting the invoices."><small>Run jobs together</small>“While you sort the invoices, summarize this report.”</button>
         <button aria-pressed="false" data-answer="I’ll put the date first when I name your files."><small>Remember a preference</small>“Always put the date first in file names.”</button>
         <button aria-pressed="false" data-answer="I moved the files back to their original folders."><small>Undo a file change</small>“Put those files back where they were.”</button>
@@ -313,9 +446,9 @@
       </svg>
     </div>
     <div>
-      <h3>Move the mouse to stop.</h3><p>When Ducky is using your screen, a touch of the mouse or a key gives you control again.</p>
+      <h3>Take back the screen.</h3><p>Move the mouse or press a key to take back the screen. I may keep working, and use the screen again once your Mac has been left alone for two minutes. To end the job, choose Stop task.</p>
       <h3>You get the last word.</h3><p>Ducky asks before anything reaches another person. It never makes payments.</p>
-      <h3>There’s time to undo.</h3><p>For a while after a job, you can undo changes Ducky made to your files.</p>
+      <h3>There’s time to undo.</h3><p>Changed your mind? Ask me “Undo the file changes you just made.” I can’t undo every change, especially when disk space is low.</p>
       <h3>See what’s switched on.</h3><p>Setup explains each permission. Review or change what macOS allows in System Settings under Privacy &amp; Security.</p>
     </div>
   </section>
@@ -327,7 +460,7 @@
       <details><summary>What can it see, and where does that go?</summary><p>With your permission, Ducky can hear you, see your screen, read web pages and open files. What the job needs goes to Claude or ChatGPT under your own account. That can include private information visible in a window.</p></details>
       <details id="first-start"><summary>Why does macOS warn me the first time?</summary><p>Ducky isn’t registered with Apple. Only continue if you trust the download and know it hasn’t been altered. If the alert says Ducky is damaged or will harm your Mac, stop. For the verification warning, <a href="install.pdf">follow the illustrated guide (PDF)</a>. If <strong>Open Anyway</strong> is missing, open Ducky again, click <strong>Done</strong> and look again in Privacy &amp; Security.</p></details>
       <details><summary>Which browsers work?</summary><p>Chrome and other browsers built on Chromium. For background browsing, setup offers to add a helper extension. It needs Developer mode to stay on.</p></details>
-      <details><summary>How do I remove Ducky?</summary><p>Quit Ducky and move it from Applications to the Trash. If you added the browser helper, remove it from your browser’s Extensions page too.</p></details>
+      <details><summary>How do I remove Ducky?</summary><p>Open Ducky and choose Setup &amp; help → Remove everything. Look over what goes to the Trash, follow the notes on browser helpers and Mac permissions, then choose Move to Trash &amp; quit. If you only throw the app away, your Ducky data stays on the Mac.</p></details>
     </div>
   </section>
 </main>

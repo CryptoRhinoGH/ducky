@@ -1,10 +1,10 @@
 // Both install choices stay unavailable until the same zip release is ready.
-const firstJob = document.querySelector(".first");
-const help = firstJob.querySelector(".install-help");
+const splash = document.querySelector(".splash-body");
+const help = splash.querySelector(".install-help");
 const copy = document.querySelector("#copy");
 const line = document.querySelector("#install-line");
 const zip = document.querySelector("#download");
-const statusLine = firstJob.querySelector(".copy-status");
+const statusLine = splash.querySelector(".copy-status");
 const platform = navigator.userAgentData?.platform || navigator.platform;
 const onMac = /^Mac/i.test(platform) && !navigator.maxTouchPoints && !navigator.userAgentData?.mobile;
 const website = "https://cryptorhinogh.github.io/ducky/";
@@ -19,7 +19,7 @@ let feedbackTimer, trigger, copyAttempt = 0;
 function closeSteps() {
   copyAttempt++;
   help.hidden = true;
-  firstJob.classList.remove("guiding");
+  splash.classList.remove("guiding");
   for (const button of [copy, zip]) button.setAttribute("aria-expanded", "false");
   clearTimeout(feedbackTimer);
   copy.textContent = copyLabel;
@@ -30,7 +30,7 @@ function showSteps(button) {
   trigger = button;
   for (const action of [copy, zip]) action.setAttribute("aria-expanded", action === button);
   for (const panel of help.querySelectorAll("div")) panel.hidden = panel.id !== button.getAttribute("aria-controls");
-  firstJob.classList.add("guiding");
+  splash.classList.add("guiding");
   help.hidden = false;
   help.scrollTop = 0;
 }
@@ -40,7 +40,7 @@ function returnToDemo() {
   trigger?.focus({preventScroll:true});
 }
 help.querySelector(".back-demo").addEventListener("click", returnToDemo);
-firstJob.addEventListener("keydown", event => {
+splash.addEventListener("keydown", event => {
   if (!help.hidden && event.key === "Escape") returnToDemo();
 });
 
@@ -53,13 +53,13 @@ copy.addEventListener("click", async () => {
     copied = true;
   } catch {
     // If the browser blocks clipboard access, leave the exact text selected.
-    if (attempt !== copyAttempt || firstJob.hidden) return;
+    if (attempt !== copyAttempt) return;
     const selection = window.getSelection();
     selection.selectAllChildren(line);
     try { copied = document.execCommand("copy"); } catch { /* Keep the selection. */ }
     if (copied) selection.removeAllRanges();
   }
-  if (attempt !== copyAttempt || firstJob.hidden) return;
+  if (attempt !== copyAttempt) return;
   clearTimeout(feedbackTimer);
   if (!copied) {
     statusLine.textContent = onMac ? "Press Command-C to copy the selected line." : "Choose Copy for the selected link.";

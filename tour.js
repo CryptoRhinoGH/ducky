@@ -1,278 +1,23 @@
 (() => {
-  const tour = document.querySelector(".tour");
-  const stage = tour.querySelector(".stage");
-  const jobs = Array.from(tour.querySelectorAll(".job"));
-  const tabs = Array.from(tour.querySelectorAll(".dock button:not(.replay)"));
-  const speech = tour.querySelector(".heard span");
-  const film = document.querySelector("#film-player");
-  const answer = tour.querySelector(".answer");
-  const summary = tour.querySelector(".summary");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const clamp = n => Math.max(0, Math.min(1, n));
-  const cursor = stage.querySelector(".pointer");
-  const workspace = stage.querySelector(".workspace");
-  // Each cue pairs a notch update with the source or result on the desktop.
-  // Only a job using the screen moves the Mac pointer.
-  const cues = [
-    [
-      [.18, ".format-0:nth-last-child(3)", "Reading the PDFs directly…"],
-      [.34, ".format-1:nth-last-child(2)", "Matching dates, suppliers and tax…"],
-      [.5, ".format-2:last-child", "Writing the spreadsheet…"],
-      [.69, ".result th:last-child", "Adding up all 40 invoices…"],
-      [.76, ".spend"]
-    ],
-    [
-      [.18, ".journey small", "Checking memory on each tab…"],
-      [.37, ".route strong:first-child", "Filtering out prices over $1,000…"],
-      [.54, ".route strong:last-child", "Comparing laptop weights…"],
-      [.72, ".list div:nth-child(2)", "Sorting matches by weight…"]
-    ],
-    [
-      [.18, ".fields", "Reading the customer record…"],
-      [.34, ".ledger tr:last-child", "Typing rows into the sheet…"],
-      [.42, ".controls span:last-child", "Clicking Next for each record…"],
-      [.66, ".fields", "Copying names, cities and terms…"],
-      [.79, ".ledger tr:last-child", "Checking the row count…"]
-    ],
-    [
-      [.18, ".threads div", "Finding mail that needs a reply…"],
-      [.36, ".threads div:nth-child(2)", "Drafting the estimate reply…"],
-      [.52, ".threads div:last-child", "Checking Calendar for Thursday…"],
-      [.7, ".letter strong", "Saving replies in Drafts…"]
-    ]
-  ];
-  let selected = -1, sequence, current;
-  let start, frame, reveal, typing, phase, recording;
-  const count = stage.querySelector(".count");
-  const pinned = () => tour.offsetHeight > stage.offsetHeight;
-  const step = () => (tour.offsetHeight - stage.offsetHeight) / (jobs.length - 1);
-
-  // The page's notch illustrates the background list. It never accepts
-  // real commands. Stopping a row affects only this run of the demo.
-  const notch = stage.querySelector(".live-notch");
-  const peek = notch.querySelector(".peek");
-  const panel = notch.querySelector("#tasks");
-  const rows = Array.from(panel.querySelectorAll(".task"));
-  const running = notch.querySelector(".running");
-  const hint = notch.querySelector(".hint");
-  const pointer = stage.querySelector(".hover-pointer");
-  let hoverDelay, sequenceTimer, automatic = [], stopped, manual, pointerDown;
-
-  function openTasks(open) {
-    panel.hidden = !open;
-    peek.setAttribute("aria-expanded", String(open));
-    peek.setAttribute("aria-label", (open ? "Hide" : "Show") + " simulated background jobs");
-    if (!open || rows[1].dataset.state !== "ready") return;
-    // Someone arriving after the main job finished can still see another
-    // job progressing without restarting the foreground example.
-    let step = 0;
-    const steps = ["Reading invoice dates…", "Grouping 40 PDFs…", "Moving files into folders…", "40 PDFs sorted"];
-    function advance() {
-      if (reduce.matches) step = steps.length - 1;
-      const done = step === steps.length - 1;
-      setTask(1, done ? "done" : "running", steps[step++]);
-      if (!done) sequenceTimer = setTimeout(advance, 1150);
-    }
-    advance();
-  }
-  function setTask(index, state, line) {
-    const row = rows[index];
-    row.dataset.state = state;
-    row.querySelector("small").textContent = line;
-    row.querySelector("i").textContent = {stopped:"–", done:"✓", waiting:"✋︎"}[state] || "";
-    row.querySelector("i").setAttribute("aria-label", state === "ready" ? "running" : state);
-    const stop = row.querySelector("button");
-    stop.hidden = state === "stopped" || state === "done";
-    stop.setAttribute("aria-label", "Stop " + row.querySelector("strong").textContent);
-    const n = rows.filter(item => ["ready","running"].includes(item.dataset.state)).length;
-    running.textContent = n || "";
-    running.hidden = !n;
-  }
-  function cancelPreview() {
-    clearTimeout(hoverDelay);
-    automatic.forEach(clearTimeout);
-    automatic = [];
-    pointer.setAttribute("hidden", "");
-  }
-  function prepareTasks() {
-    cancelPreview();
-    clearTimeout(sequenceTimer);
-    openTasks(false);
-    stopped = manual = false;
-    const show = selected === 1 || selected === 3;
-    peek.hidden = hint.hidden = running.hidden = !show;
-    if (!show) return;
-    rows[0].querySelector("strong").textContent = selected === 1 ? "Compare 20 laptop tabs" : "Draft replies to morning mail";
-    setTask(0, "running", "Starting…");
-    setTask(1, "ready", "Reading invoice dates…");
-    setTask(2, "waiting", "Send to the project team?");
-    if (selected === 3 && !reduce.matches) {
-      automatic = [
-        setTimeout(() => pointer.removeAttribute("hidden"), 1030),
-        setTimeout(() => openTasks(true), 1680),
-        setTimeout(() => openTasks(false), 3170),
-        setTimeout(() => pointer.setAttribute("hidden", ""), 3380)
-      ];
-    }
-  }
-  function interact(open) {
-    cancelPreview();
-    manual = open;
-    openTasks(open);
-  }
-  notch.addEventListener("pointerenter", event => {
-    if (peek.hidden || event.pointerType === "touch") return;
-    cancelPreview();
-    hoverDelay = setTimeout(() => interact(true), 250);
-  });
-  notch.addEventListener("pointerleave", event => {
-    if (event.pointerType === "touch") return;
-    clearTimeout(hoverDelay);
-    if (manual && !panel.contains(document.activeElement)) interact(false);
-  });
-  peek.addEventListener("pointerdown", () => pointerDown = true);
-  peek.addEventListener("pointercancel", () => pointerDown = false);
-  peek.addEventListener("focus", () => { if (!pointerDown) interact(true); });
-  peek.addEventListener("click", () => {
-    pointerDown = false;
-    interact(!manual);
-  });
-  document.addEventListener("pointerdown", event => {
-    if (!notch.contains(event.target) && !panel.hidden) interact(false);
-  });
-  notch.addEventListener("focusout", event => {
-    if (!notch.contains(event.relatedTarget) && manual) interact(false);
-  });
-  notch.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    peek.focus({preventScroll:true});
-    interact(false);
-  });
-  rows.forEach((row, index) => row.querySelector("button").addEventListener("click", () => {
-    interact(true);
-    peek.focus({preventScroll:true});
-    if (index === 0) {
-      stopped = true;
-      recording?.pause();
-      answer.textContent = "Stopped. Replay to start again.";
-      stage.dataset.phase = "done";
-      stage.dispatchEvent(new CustomEvent("gesture", {detail:0}));
-      current?.el.classList.remove("reading");
-    }
-    if (index === 1) clearTimeout(sequenceTimer);
-    setTask(index, "stopped", "Stopped");
-  }));
-
-  function change(index) {
-    if (!help.hidden) closeSteps();
-    cancelAnimationFrame(frame);
-    recording?.pause();
-    selected = index;
-    count.textContent = (index + 1) + " of " + jobs.length;
-    summary.textContent = "";
-    const job = jobs[index];
-    stage.dataset.job = index;
-    prepareTasks();
-    jobs.forEach((item, i) => {
-      item.hidden = i !== index;
-      tabs[i].setAttribute("aria-pressed", i === index);
-    });
-    current?.el.classList.remove("reading", "read");
-    current = undefined;
-    sequence = cues[index].map(([at, selector, line]) => ({at, el:job.querySelector(selector), line}));
-    speech.textContent = "“" + job.getAttribute("aria-label") + "”";
-    if (index === 0) {
-      // Replay can be pressed while the first request is still being spoken.
-      for (const key of job.querySelectorAll("kbd")) {
-        for (const animation of key.getAnimations()) animation.currentTime = 0;
-      }
-      // Keep the full sentence in the layout while the words appear.
-      const words = speech.textContent.split(" ");
-      speech.replaceChildren();
-      for (const word of words) {
-        const part = document.createElement("span");
-        part.textContent = word;
-        if (speech.childElementCount) speech.append(" ");
-        speech.append(part);
-      }
-    }
-    reveal = Array.from(job.querySelectorAll("[data-show]"));
-    typing = job.querySelector("[data-type]");
-    // Recordings are optional, muted and local. Keep the HTML result for reduced motion.
-    recording = job.querySelector("video");
-    if (job.dataset.video && !reduce.matches) {
-      if (!recording) {
-        recording = document.createElement("video");
-        recording.muted = true;
-        recording.playsInline = true;
-        recording.src = job.dataset.video;
-        recording.addEventListener("error", event => event.target.hidden = true);
-        (job.querySelector(".expenses") || job).append(recording);
-      }
-      recording.currentTime = 0;
-      recording.hidden = false;
-      const player = recording;
-      player.play().catch(() => player.hidden = true);
-    } else if (recording) recording.hidden = true;
-    lastRow = -1;
-    lastTab = -1;
-    if (index === 2) for (const cell of register.children) cell.classList.remove("copied");
-    phase = "";
-    start = performance.now();
-    paint(start);
-  }
-
-  function guide(p) {
-    const index = sequence.findLastIndex(cue => p >= cue.at);
-    const cue = sequence[index];
-    const active = p < .83 ? cue : null;
-    const changed = current !== active;
-    if (changed) {
-      current?.el.classList.remove("reading", "read");
-      current = active;
-      if (active) {
-        if (cue.line) answer.textContent = cue.line;
-        if (active.el.matches(".invoice")) active.el.classList.add("read");
-        else if (!active.el.hasAttribute("data-type")) active.el.classList.add("reading");
-      }
-    }
-    if (selected === 1) compare(p);
-    if (selected === 3 && (p === 0 || changed || reduce.matches)) {
-      const letter = jobs[3].querySelector(".letter");
-      const draft = Math.max(0, Math.min(index, 2));
-      letter.querySelector("strong").textContent = "Re: " + ["Proof approval","Revised estimate","Press check"][draft];
-      letter.querySelector("p").textContent = [
-        "Please send a new proof with the wider margin on page four.",
-        "Could you include delivery in the revised estimate for 500 copies?",
-        "Thursday at two works for the press check. Please bring the cover proof."
-      ][draft];
-    }
-    if (!active || recording || selected !== 2) {
-      cursor.style.opacity = 0;
-      return;
-    }
-    // Read actual positions during the entrance, including its scale.
-    const box = workspace.getBoundingClientRect();
-    const scale = workspace.offsetWidth / box.width;
-    const point = el => {
-      const r = el.getBoundingClientRect();
-      return [(r.x - box.x + r.width * .68) * scale, (r.y - box.y + r.height * .64) * scale];
-    };
-    const from = point(sequence[Math.max(0, index - 1)].el);
-    const t = clamp((p - cue.at) / .06), k = t * t * (3 - 2 * t);
-    const [x,y] = point(active.el).map((v, axis) => from[axis] + (v - from[axis]) * k);
-    cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
-    cursor.style.opacity = 1;
+  const {notch, reduced, clamp, ease} = duckyMotion;
+  const between = (p, a, b) => ease(clamp((p - a) / (b - a)));
+  const stage = document.querySelector(".stage");
+  const web = stage.querySelector(".web");
+  const records = stage.querySelector(".register");
+  const expenses = stage.querySelector(".expenses");
+  const stacked = matchMedia("(max-width:760px), (max-width:1000px) and (min-height:950px)");
+  function write(el, text) {
+    if (el.textContent !== text) el.textContent = text;
   }
 
   // Each PDF in the stack has a corresponding invoice row.
   const invoices = [
     ["Pine", "$15", "$300"], ["Ink", "$12.50", "$250"], ["Fold", "$7.50", "$150"]
   ];
-  const pile = jobs[0].querySelector(".pile");
-  const stream = jobs[0].querySelector(".stream");
+  const pile = expenses.querySelector(".pile");
+  const stream = expenses.querySelector(".stream");
   const sheets = [];
-  const invoiceTotal = jobs[0].querySelector(".tally");
+  const invoiceTotal = expenses.querySelector(".tally");
   for (let i = 0; i < 40; i++) {
     const slip = document.createElement("div");
     const vendor = i < 4 ? 0 : (i - 4) % 3;
@@ -299,7 +44,7 @@
     ["Loft 14",799,3.1], ["Bramble 15",999,3.9], ["Day 14",869,3.4],
     ["Mode 16",899,4.2], ["Vale 14",939,3.3]
   ];
-  const browser = jobs[1].querySelector(".browser");
+  const browser = web.querySelector(".browser");
   const tabStrip = browser.querySelector(".tabs");
   const icons = models.map(([model], i) => {
     const tab = document.createElement("span");
@@ -308,11 +53,12 @@
     tabStrip.append(tab);
     return tab;
   });
-  let lastTab;
+  let lastTab, lastCount;
   function compare(p) {
     const count = Math.min(20, 1 + Math.floor(clamp((p - .18) / .53) * 20));
     const index = p >= .73 ? 0 : count - 1;
-    if (index === lastTab) return;
+    if (index === lastTab && count === lastCount) return;
+    lastCount = count;
     lastTab = index;
     const [model, price, weight] = models[index];
     browser.querySelector(".tally").textContent = count + " of 20 tabs";
@@ -327,8 +73,8 @@
   }
 
   // The small index mirrors the records as they transfer into the sheet.
-  const ledger = jobs[2].querySelector(".ledger");
-  const register = jobs[2].querySelector(".index-grid");
+  const ledger = records.querySelector(".ledger");
+  const register = records.querySelector(".index-grid");
   const entries = Array.from({length:240}, (_, i) => {
     register.append(document.createElement("i"));
     const name = ["Blue","West","North","Bay","High","East","Elm","Red"][i % 8];
@@ -342,9 +88,9 @@
     for (let c = 0; c < 4; c++) row.insertCell();
   }
 
-  let lastRow;
+  let lastRow = -1, lastInvoice = -1;
   function fillSheet(job, p) {
-    const direct = selected === 0;
+    const direct = job === expenses;
     const total = direct ? 40 : entries.length;
     const done = direct ? clamp((p - .25) / .43) : clamp((p - .34) / .44);
     const rows = p < (direct ? .25 : .34) ? 0 : Math.min(total, 1 + Math.floor(done * total));
@@ -357,12 +103,13 @@
           continue;
         }
         copy.hidden = false;
-        const x = -(1 + vendor) * 84 * t;
-        copy.style.transform = `translate(${x}%,${t * 160}%) rotate(${-15 + t*30}deg) scale(${1 - t*.84})`;
+        const x = (stacked.matches ? -(1 + vendor) * 84 : 425 - vendor * 75) * t;
+        const y = stacked.matches ? t * 160 : 36 * t - 65 * Math.sin(t * Math.PI);
+        copy.style.transform = `translate(${x}%,${y}%) rotate(${-15 + t*30}deg) scale(${1 - t*.84})`;
         copy.style.opacity = clamp((1 - t) * 3);
       }
     }
-    if (rows === lastRow) return;
+    if (rows === (direct ? lastInvoice : lastRow)) return;
     const lines = direct ? job.querySelector("tbody").rows : ledger.rows;
     const capacity = direct ? 3 : lines.length;
     for (let i = 0; i < capacity; i++) {
@@ -379,139 +126,466 @@
       job.querySelector(".controls strong").textContent = Math.max(1, rows) + " of 240";
       job.querySelectorAll(".fields strong").forEach((el, i) => el.textContent = entries[Math.max(0, rows - 1)][i]);
       job.querySelector(".tally").textContent = rows + " of 240 records";
-      for (let i = Math.max(0, lastRow); i < rows; i++) register.children[i].classList.add("copied");
-    }
-    lastRow = rows;
-  }
-
-  function paint(now) {
-    if (stopped) return;
-    const job = jobs[selected];
-    const elapsed = now - start;
-    // The first job gives the two keystrokes and spoken sentence a longer lead-in.
-    const listening = 1800;
-    const time = selected === 0
-      ? .18 * clamp(elapsed / listening) + Math.max(0, elapsed - listening) / 3700
-      : elapsed / (selected === 3 ? 4600 : 3700);
-    const progress = reduce.matches ? 1 : clamp(time);
-    if (selected === 0) {
-      speech.style.removeProperty("--unsaid");
-      const spoken = reduce.matches ? 1 : clamp((elapsed - 270) / (listening - 270));
-      for (let i = 0; i < speech.children.length; i++) {
-        speech.children[i].style.opacity = spoken > i / speech.children.length ? 1 : 0;
-      }
-    } else speech.style.setProperty("--unsaid", 100 * (1 - clamp(progress * 5.5)) + "%");
-    const next = progress < .18 ? "listening" : progress < .83 ? "working" : "done";
-    if (phase !== next) {
-      phase = next;
-      stage.dataset.phase = phase;
-      stage.dispatchEvent(new CustomEvent("gesture", {detail: {listening:1, working:3, done:5}[phase]}));
-      if (phase === "listening") answer.textContent = "Listening…";
-      if (phase === "done") {
-        answer.textContent = job.dataset.result;
-        summary.textContent = speech.textContent + " " + answer.textContent;
+      for (let i = Math.max(0, Math.min(lastRow, rows)); i < Math.max(lastRow, rows); i++) {
+        register.children[i].classList.toggle("copied", i < rows);
       }
     }
-    for (const el of reveal) el.classList.toggle("pending", progress < Number(el.dataset.show));
-    if (typing) {
-      const t = typing.dataset.type;
-      const fraction = (progress - .16) / .64;
-      typing.textContent = t.slice(0, Math.round(t.length * clamp(fraction)));
-    }
-    if (selected === 0 || selected === 2) fillSheet(job, progress);
-    guide(progress);
-    if (!peek.hidden && rows[0].querySelector("small").textContent !== answer.textContent) {
-      setTask(0, phase === "done" ? "done" : "running", answer.textContent);
-    }
-    if (progress < 1) frame = requestAnimationFrame(paint);
+    if (direct) lastInvoice = rows;
+    else lastRow = rows;
   }
 
-  function sync() {
-    const fixed = pinned();
-    const position = fixed ? Math.max(0, -tour.getBoundingClientRect().top / step()) : 0;
-    stage.style.setProperty("--distance", -Math.min(4, position) * 1.45 + "%");
-    const index = fixed ? Math.min(jobs.length - 1, Math.round(position)) : Math.max(0, selected);
-    const distance = Math.abs(Math.min(position, jobs.length - 1) - index);
-    const exit = fixed && distance * step() >= 1 ? Math.sqrt(clamp(distance * 2)) : 0;
-    stage.style.setProperty("--exit", exit);
-    if (index !== selected) change(index);
-    if (stage.getBoundingClientRect().top < -4 && !panel.hidden) interact(false);
+  // [progress, highlighted element, work shown in the notch]
+  const cues = {
+    expenses: [
+      [.18, ".format-0:nth-last-child(3)", "Reading the PDFs directly…"],
+      [.34, ".format-1:nth-last-child(2)", "Matching dates, suppliers and tax…"],
+      [.5, ".format-2:last-child", "Writing the spreadsheet…"],
+      [.69, ".result th:last-child", "Adding up all 40 invoices…"],
+      [.76, ".spend", "Checking totals by supplier…"]
+    ],
+    web: [
+      [.18, ".journey small", "Checking memory on each tab…"],
+      [.37, ".route strong:first-child", "Filtering out prices over $1,000…"],
+      [.54, ".route strong:last-child", "Comparing laptop weights…"],
+      [.72, ".list div:nth-child(2)", "Sorting matches by weight…"]
+    ],
+    register: [
+      [.18, ".fields", "Reading the customer record…"],
+      [.34, ".ledger tr:last-child", "Typing rows into the sheet…"],
+      [.42, ".controls span:last-child", "Clicking Next for each record…"],
+      [.66, ".fields", "Copying names, cities and terms…"],
+      [.79, ".ledger tr:last-child", "Checking the row count…"]
+    ],
+    peak: [
+      [.18, ".threads div", "Finding mail that needs a reply…"],
+      [.36, ".threads div:nth-child(2)", "Drafting the estimate reply…"],
+      [.52, ".calendar", "Checking Calendar for Thursday…"],
+      [.7, ".letter strong", "Saving replies in Drafts…"]
+    ],
+    mail: [
+      [.18, ".messages>div:first-child", "Reading Jules’ invitation…"],
+      [.32, ".messages>div:last-child", "Matching Ari’s reply…"],
+      [.51, ".messages>div:nth-child(2)", "Checking the movie tickets…"],
+      [.72, null, "Putting the updates together…"]
+    ],
+    news: [
+      [.18, null, "Checking the front page…"],
+      [.37, ".stories div", "Opening the top story…"],
+      [.57, null, "Reading about Lea’s camera…"]
+    ],
+    files: [
+      [.18, null, "Moving photos…"],
+      [.39, null, "Filing PDFs…"],
+      [.58, null, "Grouping videos…"]
+    ],
+    camping: [
+      [.18, null, "Reading your notes…"],
+      [.4, null, "Creating a Camping list…"],
+      [.62, null, "Adding the reminders…"]
+    ]
+  };
+
+  // Measure in untransformed workspace coordinates. Reuse the paths throughout playback.
+  function point(el, parent, x = .5, y = .5) {
+    let left = el.offsetWidth * x, top = el.offsetHeight * y;
+    for (; el !== parent; el = el.offsetParent) {
+      left += el.offsetLeft;
+      top += el.offsetTop;
+    }
+    return [left, top];
   }
-  function jump(index) {
-    const y = tour.offsetTop + index * step();
-    window.scrollTo({top:y, behavior:"instant"});
-    stage.style.setProperty("--exit", 0);
-    change(index);
+  function flight(from, to, t, arc) {
+    const x = from[0] + (to[0] - from[0]) * t;
+    const y = from[1] + (to[1] - from[1]) * t - arc * Math.sin(Math.PI * t);
+    return `translate3d(${x}px,${y}px,0)`;
   }
 
-  // CSS handles the stops, keyboard and scrollbar. A trackpad can send a
-  // long tail of wheel events, each treated as a fresh snap by the browser.
+  // Per-scene drawing functions capture their own source and destination geometry.
+  const draw = {
+    mail(job, space) {
+      const messages = job.querySelectorAll(".messages>div");
+      const lines = job.querySelectorAll(".plans>div");
+      const envelopes = Array.from(job.querySelectorAll(".post i"), (el, i) => ({
+        el, from:point(messages[i], space, .77), to:point(lines[+(i === 1)], space, .25),
+        start:[.18,.47,.31][i]
+      }));
+      const digest = job.querySelector(".digest");
+      return p => {
+        digest.style.opacity = between(p, .22, .42);
+        for (const {el, from, to, start} of envelopes) {
+          const t = between(p, start, start + .31);
+          const fold = between(t, .62, 1);
+          el.style.opacity = Math.min(1, t * 8, (1 - t) * 6);
+          el.style.transform = flight(from, to, t, stacked.matches ? 24 : 72) +
+            ` translate(-50%,-50%) rotate(${-18 + t * 30}deg) scale(${1 - fold * .5},${1 - fold * .96})`;
+          el.style.setProperty("--fold", 160 * (1 - between(t, .1, .62)) + "deg");
+        }
+      };
+    },
+    news(job, space) {
+      const page = job.querySelector(".stories");
+      const story = job.querySelector(".story");
+      const bird = job.querySelector(".finch");
+      const start = point(page.firstElementChild, space), end = point(story, space);
+      const offset = [start[0] - end[0], start[1] - end[1]];
+      return p => {
+        page.style.transform = `translateY(${-40 * (1 - between(p,.18,.38))}%)`;
+        const lift = between(p,.41,.68);
+        story.style.opacity = between(p,.4,.52);
+        story.style.transform = flight(offset, [0,0], lift, stacked.matches ? 0 : 75) +
+          ` rotate(${-5 * Math.sin(lift * Math.PI)}deg) scale(${.35 + lift * .65})`;
+        const land = 1 - between(p,.55,.79);
+        bird.style.transform = `translate(${-165 * land}px,${-94 * land}px) rotate(${land * 28}deg)`;
+      };
+    },
+    files(job) {
+      const files = Array.from(job.querySelectorAll(".shelf>div"), col => {
+        const icon = col.querySelector("svg"), folder = col.querySelector(".folder");
+        const drop = folder.offsetTop + (folder.offsetHeight - icon.clientHeight) / 2;
+        return {col, icon, folder, drop};
+      });
+      return p => files.forEach(({col, icon, folder, drop}, i) => {
+        const time = p - i * .17;
+        const t = between(time,.2,.45);
+        const open = between(time,.18,.28) - between(time,.39,.49);
+        folder.style.setProperty("--open", -40 * open + "deg");
+        folder.style.setProperty("--bump", 1 + .08 * Math.sin(t * Math.PI));
+        icon.style.transform = `translateY(${drop * t - 22 * Math.sin(Math.PI * t)}px) rotate(${13 * Math.sin(t * Math.PI)}deg) scale(${1 - .58 * t})`;
+        icon.style.opacity = 1 - between(t,.88,1);
+        col.style.transform = `translateY(${-18 * between(time,.44,.52)}%)`;
+      });
+    },
+    camping(job, space) {
+      const counter = job.querySelector(".checklist span");
+      const items = job.querySelectorAll(".checklist div");
+      space.querySelectorAll(".stroke").forEach(el => el.remove());
+      const lines = Array.from(job.querySelectorAll(".lines span"), (line, i) => {
+        const from = point(line, space), to = point(items[i], space, .05);
+        const stroke = document.createElement("i");
+        stroke.className = "stroke";
+        space.append(stroke);
+        return {line, item:items[i], stroke, from, to};
+      });
+      return p => {
+        let n = 0;
+        lines.forEach(({line, item, stroke, from, to}, i) => {
+          const time = p - i * .18;
+          const t = between(time,.21,.4);
+          const tick = between(time,.38,.46);
+          if (tick > .5) n++;
+          line.style.setProperty("--mark", between(time,.18,.28) * 100 + "%");
+          stroke.style.opacity = Math.min(1,t*6,(1-t)*5);
+          stroke.style.transform = flight(from,to,t,stacked.matches ? 0 : 60) +
+            ` translate(-50%,-50%) scaleX(${1 - .9*t}) rotate(${t*8-3}deg)`;
+          item.style.opacity = between(t,.6,1);
+          item.style.transform = `translateX(${(t-1)*15}%)`;
+          item.style.setProperty("--tick", tick + .24 * Math.sin(tick * Math.PI));
+        });
+        write(counter, String(n));
+      };
+    },
+    web: () => compare,
+    expenses(job) {
+      const duck = job.querySelector(".mascot");
+      return p => {
+        fillSheet(job,p);
+        const bob = Math.sin(clamp((p-.18)/.52) * Math.PI * 6);
+        duck.style.transform = `translateY(${bob * 4}%) rotate(${bob * 6}deg)`;
+      };
+    },
+    register(job, space, sequence) {
+      const cursor = job.querySelector(".pointer");
+      const points = sequence.map(cue => point(cue.el, space, .68, .64));
+      return (p,index) => {
+        fillSheet(job,p);
+        cursor.style.opacity = index < 0 ? 0 : 1;
+        if (index < 0) return;
+        const t = between(p,sequence[index].at,sequence[index].at + .06);
+        cursor.style.transform = flight(points[Math.max(0,index-1)],points[index],t,0);
+      };
+    },
+    peak(job) {
+      const letter = job.querySelector(".letter");
+      const typing = job.querySelector("[data-type]");
+      return p => {
+        const draft = p < .36 ? 0 : p < .52 ? 1 : 2;
+        write(letter.querySelector("strong"), "Re: " + ["Proof approval","Revised estimate","Press check"][draft]);
+        write(letter.querySelector("p"), [
+          "Please send a new proof with the wider margin on page four.",
+          "Could you include delivery in the revised estimate for 500 copies?",
+          "Thursday at two works for the press check. Please bring the cover proof."
+        ][draft]);
+        const t = typing.dataset.type;
+        write(typing,t.slice(0, Math.round(t.length * clamp((p - .18) / .62))));
+      };
+    }
+  };
+
+  function background(job, request) {
+    const peek = job.querySelector(".peek");
+    const panel = job.querySelector(".tasks");
+    const rows = Array.from(panel.querySelectorAll(".task"));
+    const running = job.querySelector(".running");
+    const answer = job.querySelector(".answer");
+    rows[0].querySelector("strong").textContent = request;
+    function open(show) {
+      panel.hidden = !show;
+      peek.setAttribute("aria-expanded", String(show));
+      peek.setAttribute("aria-label", (show ? "Hide" : "Show") + " simulated background jobs");
+    }
+    function setTask(index, state, line) {
+      const row = rows[index];
+      const detail = row.querySelector("small");
+      if (row.dataset.state === state && detail.textContent === line) return;
+      row.dataset.state = state;
+      write(detail,line);
+      write(row.querySelector("i"), {stopped:"–", done:"✓", waiting:"✋︎"}[state] || "");
+      const stop = row.querySelector("button");
+      stop.hidden = state === "stopped" || state === "done";
+      stop.setAttribute("aria-label", "Stop " + row.querySelector("strong").textContent);
+      const n = rows.filter(item => item.dataset.state === "running").length;
+      running.textContent = n || "";
+    }
+    const head = job.querySelector(".live-notch");
+    head.addEventListener("click", event => {
+      if (!panel.contains(event.target)) open(panel.hidden);
+    });
+    job.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !panel.hidden) {
+        peek.focus({preventScroll:true});
+        open(false);
+      }
+    });
+    head.addEventListener("focusout", event => {
+      if (!head.contains(event.relatedTarget)) open(false);
+    });
+    document.addEventListener("pointerdown", event => {
+      if (!panel.hidden && !head.contains(event.target)) open(false);
+    });
+    rows.forEach((row,i) => row.querySelector("button").addEventListener("click", () => {
+      peek.focus({preventScroll:true});
+      setTask(i,"stopped","Stopped");
+      if (!i) write(answer,"Stopped. Return to this scene to try again.");
+    }));
+    function reset() {
+      open(false);
+      setTask(0,"running","Listening…");
+      setTask(1,"running","Reading invoice dates…");
+      setTask(2,"waiting","Send to the project team?");
+    }
+    return {
+      reset,
+      close: () => open(false),
+      stopped: () => rows[0].dataset.state === "stopped",
+      update(p) {
+        setTask(0,p >= .83 ? "done" : "running",answer.textContent);
+        if (rows[1].dataset.state !== "stopped") {
+          const steps = ["Reading invoice dates…","Grouping 40 PDFs…","Moving files into folders…","40 PDFs sorted"];
+          setTask(1,p >= .95 ? "done" : "running",steps[p < .3 ? 0 : p < .58 ? 1 : p < .95 ? 2 : 3]);
+        }
+      }
+    };
+  }
+
+  const jobs = Array.from(stage.querySelectorAll(".job"));
+  const summary = document.querySelector(".summary");
+  const scenes = jobs.map((job,i) => {
+    const name = job.classList[1];
+    const space = job.querySelector(".workspace");
+    job.prepend(document.querySelector("#notch-template").content.cloneNode(true));
+    job.querySelector(".tasks").id = "tasks-" + i;
+    job.querySelector(".peek").setAttribute("aria-controls","tasks-" + i);
+    const request = job.getAttribute("aria-label");
+    job.querySelector(".heard span").textContent = "“" + request + "”";
+    job.append(document.querySelector("#rail-template").content.cloneNode(true));
+    job.querySelector(".count").textContent = (i + 1) + " of " + jobs.length;
+    job.querySelector(".progress i").style.transform = "scaleX(" + (i + 1) / jobs.length + ")";
+    job.querySelector(".replay").addEventListener("click", () => {
+      if (atStop(job) && !scrolling) play(i);
+      else go(i, ".replay");
+    });
+    job.querySelector(".prev").addEventListener("click", () => go(i - 1, ".prev"));
+    job.querySelector(".next").addEventListener("click", () => go(i + 1, ".next"));
+    job.setAttribute("aria-description", job.dataset.result);
+    const answer = job.querySelector(".answer");
+    const tasks = background(job,request);
+    const gesture = notch(job);
+    const sequence = cues[name].map(([at,selector,line]) => ({at,el:selector && job.querySelector(selector),line}));
+    const reveals = Array.from(job.querySelectorAll("[data-show]"), el => ({el,at:Number(el.dataset.show)}));
+    let animate, current;
+    // Keep the complete request still before starting the work. The final
+    // part of the timeline gives the duck time to finish tipping its hat.
+    const listening = job === web ? 2200 : 1800;
+    const action = 3800;
+    const duration = listening + action;
+    const resultAt = listening + action * (.83 - .18) / (1 - .18);
+    function paint(ms) {
+      const work = ms - listening;
+      const p = work < 0 ? 0 : .18 + .82 * clamp(work / action);
+      const index = p >= .83 ? -1 : sequence.findLastIndex(cue => p >= cue.at);
+      const cue = sequence[index];
+      if (current !== cue) {
+        current?.el?.classList.remove("reading","read");
+        if (cue?.el) cue.el.classList.add(cue.el.matches(".invoice") ? "read" : "reading");
+        current = cue;
+      }
+      const done = p >= .83;
+      const phase = done ? "done" : cue ? "working" : "listening";
+      gesture(phase, done ? ms - resultAt : cue ? work : ms, ms === 0);
+      write(answer,done ? job.dataset.result : cue?.line || "Listening…");
+      tasks.update(p);
+      for (const {el,at} of reveals) {
+        const t = between(p,at-.035,at+.025);
+        el.style.opacity = t;
+        if (el.matches(".window")) el.style.transform = `translateY(${28*(1-t)}px) scale(${.96 + .04*t})`;
+      }
+      animate(p,index);
+    }
+    function prepare() {
+      tasks.reset();
+      paint(reduced.matches ? duration : 0);
+    }
+    return {tasks, paint, prepare, duration, measure() { animate = draw[name](job,space,sequence); }};
+  });
+
+  // Only a settled scene owns a clock. Keep its last frame while it leaves
+  // the viewport, then reset it offscreen for the return journey.
+  let frame, active = -1;
+  function stop() {
+    cancelAnimationFrame(frame);
+    if (active >= 0) scenes[active].tasks.close();
+    summary.textContent = "";
+  }
+  function play(index) {
+    stop();
+    if (active >= 0 && active !== index) {
+      const rect = jobs[active].getBoundingClientRect();
+      if (rect.bottom <= 1 || rect.top >= innerHeight - 1) scenes[active].prepare();
+    }
+    active = index;
+    if (index < 0) return;
+    const scene = scenes[index], job = jobs[index];
+    scene.prepare();
+    const request = job.querySelector(".heard span").textContent;
+    const result = job.dataset.result;
+    summary.textContent = request + (reduced.matches ? " " + result : "");
+    if (reduced.matches) return;
+    const start = performance.now();
+    function tick(now) {
+      if (scene.tasks.stopped()) return;
+      const elapsed = Math.max(0, now - start);
+      scene.paint(elapsed);
+      if (elapsed < scene.duration) frame = requestAnimationFrame(tick);
+      else summary.textContent = result;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
   const last = jobs.length - 1;
-  const offset = () => (scrollY - tour.offsetTop) / step();
-  const settle = index => scrollTo({top:tour.offsetTop + index * step(), behavior:"smooth"});
-  let wheelTime = -Infinity, direction = 0, began = 0, previous = 0, peak = 0;
+  function position() {
+    const rect = jobs[0].getBoundingClientRect();
+    return -rect.top / rect.height;
+  }
+  const film = document.querySelector("#film-player");
+  let timer, scrolling = false;
+  function atStop(job) {
+    return Math.abs(job.getBoundingClientRect().top) < 2;
+  }
+  function settled() {
+    clearTimeout(timer);
+    scrolling = false;
+    if (document.hidden || film.open) return;
+    play(jobs.findIndex(atStop));
+  }
+  function moving(event) {
+    if (!scrolling) stop();
+    scrolling = true;
+    clearTimeout(timer);
+    // A drag can pause on a stop while the finger is still down.
+    if (!event || !("onscrollend" in document)) timer = setTimeout(settled, 150);
+  }
+  function layout() {
+    scenes.forEach(scene => scene.measure());
+    scenes.forEach(scene => scene.prepare());
+    moving();
+  }
+  addEventListener("scroll", moving, {passive:true});
+  document.addEventListener("scrollend", settled);
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : settled());
+  film.addEventListener("close", settled);
+  addEventListener("resize", layout);
+  reduced.addEventListener("change", layout);
+  layout();
+
+  function go(index, focus) {
+    const destination = index < 0 ? document.querySelector("#next") :
+      index > last ? document.querySelector("#how") : jobs[index];
+    if (focus) (destination.querySelector(focus) || destination).focus({preventScroll:true});
+    if (!help.hidden) closeSteps();
+    const top = index < 0 ? 0 : scrollY + destination.getBoundingClientRect().top;
+    window.scrollTo({top, behavior:reduced.matches ? "instant" : "smooth"});
+  }
+
+  // A wheel event has no gesture ID. Group the decaying tail, even after
+  // smooth scrolling finishes. A reversal or a fresh push starts a new step.
+  let wheelTime = -Infinity, direction, previous, peak, began;
   document.addEventListener("wheel", event => {
-    if (event.target.closest(".install-help") || film.open || !pinned() || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
-        Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    const now = performance.now();
+    if (event.defaultPrevented || !event.cancelable || film.open || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.target.closest(".install-help") || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const sign = Math.sign(event.deltaY);
-    const current = offset();
-    if (current < 0 || event.defaultPrevented) return;
-    // Leave ordinary page scrolling alone until an upward delta would
-    // actually cross the last job. Catch that boundary in either direction.
-    const entering = current > last + .002;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    if (entering && (current - last) * step() + event.deltaY * unit > 0) return;
-    // A new push after the stop, or a continuously turned wheel, must
-    // still advance. Ignore just the decaying part of a single flick.
     const amount = Math.abs(event.deltaY);
-    const renewed = previous < peak / 2 && amount > Math.max(4, previous * 1.5);
-    const steady = amount === previous && amount === peak;
-    const push = now - began > 550 && (renewed || steady);
-    const gap = amount < previous ? 350 : 190;
-    const tail = now - wheelTime < gap && direction === sign && !push;
-    previous = amount;
-    peak = tail ? Math.max(peak, amount) : amount;
-    if (!tail && ((sign > 0 && current >= last - .002) || (sign < 0 && current <= .002))) return;
+    const now = event.timeStamp;
+    const gap = now - wheelTime;
+    const renewed = previous < peak / 2 && amount > Math.max(5, peak * .15, previous * 1.8);
+    const steady = amount === peak && amount === previous && (amount >= 20 || event.deltaMode !== 0);
+    if (direction === sign && gap < (amount < previous ? 360 : 220) &&
+        !(now - began > 520 && (renewed || steady))) {
+      event.preventDefault();
+      wheelTime = now;
+      previous = amount;
+      peak = Math.max(peak, amount);
+      return;
+    }
+
+    const here = position();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const entering = here > last + .002;
+    if (entering && event.deltaY * unit > jobs[last].getBoundingClientRect().top) return;
+    if ((sign > 0 && here >= last - .002) || (sign < 0 && here <= -1 + .002)) return;
     event.preventDefault();
-    wheelTime = now;
-    if (tail) return;
+    wheelTime = began = now;
     direction = sign;
-    began = now;
-    const goal = entering ? last : sign > 0 ? Math.floor(current + .002) + 1 : Math.ceil(current - .002) - 1;
-    settle(goal);
+    peak = previous = amount;
+    const origin = sign > 0 ? Math.floor(here + .002) : Math.ceil(here - .002);
+    go(entering ? last : Math.max(-1, origin) + sign);
   }, {passive:false});
 
-  // Keep native dragging. A deliberate short swipe can end on the near
-  // side of the midpoint, where mandatory snapping would return to start.
-  let finger;
-  tour.addEventListener("touchstart", event => {
-    finger = !event.target.closest(".install-help, #install-line") && pinned() && event.touches.length === 1 && offset() <= last + .002 ? offset() : null;
-  }, {passive:true});
-  tour.addEventListener("touchend", () => {
-    if (finger == null || !pinned()) return;
-    const origin = Math.round(finger);
-    const delta = offset() - finger;
-    finger = null;
-    if (Math.abs(delta) * step() < 32 || Math.abs(delta) >= .5) return;
-    const target = origin + Math.sign(delta);
-    if (target >= 0 && target <= last) requestAnimationFrame(() => settle(target));
-  }, {passive:true});
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || film.open || event.metaKey || event.ctrlKey || event.altKey ||
+        event.target.closest(".install-help, input, textarea, select") ||
+        event.key === " " && event.target.closest("button")) return;
+    const step = {ArrowDown:1, PageDown:1, ArrowUp:-1, PageUp:-1, " ":event.shiftKey ? -1 : 1}[event.key];
+    if (!step) return;
+    const where = position();
+    const here = Math.max(-1, Math.round(where));
+    if (here + step < -1 || here + step > last || where > last + .002) return;
+    event.preventDefault();
+    if (!event.repeat) go(here + step, ".peek");
+  });
 
-  tabs.forEach((tab, i) => tab.addEventListener("click", () => jump(i)));
-  tour.querySelector(".replay").addEventListener("click", () => jump(selected));
-  document.querySelector('nav a[href="#get"]').addEventListener("click", event => {
-    event.preventDefault();
-    jump(0);
-    (copy.disabled ? document.querySelector("#watch") : copy).focus({preventScroll:true});
-  });
-  document.querySelector("#next").addEventListener("click", event => {
-    event.preventDefault();
-    jump(1);
-    tabs[1].focus({preventScroll:true});
-  });
-  addEventListener("scroll", sync, {passive:true});
-  addEventListener("resize", sync);
-  reduce.addEventListener("change", () => { sync(); change(selected); });
-  sync();
+  // Native snap-stop limits a fling. Help a shorter drag that would
+  // otherwise settle back on its starting page.
+  let finger;
+  document.addEventListener("touchstart", event => {
+    finger = event.touches.length === 1 && !film.open && !event.target.closest(".install-help, #install-line") ?
+      {from:position(), y:event.touches[0].clientY} : null;
+  }, {passive:true});
+  document.addEventListener("touchend", event => {
+    if (!finger || finger.from > last + .002) return;
+    const dy = finger.y - event.changedTouches[0].clientY;
+    const goal = Math.round(finger.from) + Math.sign(dy);
+    if (Math.abs(dy) >= 32 && goal >= -1 && goal <= last && Math.abs(position() - finger.from) < .5)
+      requestAnimationFrame(() => go(goal));
+    finger = null;
+  }, {passive:true});
 })();

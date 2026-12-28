@@ -1,5 +1,7 @@
-(() => {
+const duckyMotion = (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion = reduced.matches;
+  reduced.addEventListener("change", event => { reduceMotion = event.matches; });
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => x * x * (3 - 2 * x);
 
@@ -37,19 +39,7 @@
       part("glint").setAttribute("opacity", p.shine);
     }
 
-    let animation;
-    function helloOnce() {
-      cancelAnimationFrame(animation);
-      const start = performance.now();
-      function tick(now) {
-        const ms = reduced.matches ? hello.durationMs : Math.max(0, now - start);
-        draw(pose(hello.keys, ms));
-        if (ms < hello.durationMs) animation = requestAnimationFrame(tick);
-      }
-      animation = requestAnimationFrame(tick);
-    }
-    helloOnce();
-    reduced.addEventListener("change", () => { if (reduced.matches) helloOnce(); });
+    return ms => draw(pose(hello.keys, ms));
   }
 
   const buttons = document.querySelectorAll(".states button");
@@ -70,7 +60,7 @@
   function gestures(container) {
     const still = container.querySelector("img");
     const mark = container.querySelector("svg");
-    let current, animation;
+    let current, from, lastIndex, finished;
 
     function render(p, cues) {
       current = { p, cues };
@@ -88,44 +78,49 @@
       still.hidden = true;
     }
 
-    function show(index) {
-      cancelAnimationFrame(animation);
-      still.src = buttons[index].querySelector("img").src;
-      const state = notchArt.states[index];
-      if (reduced.matches) {
+    return (index, elapsed, replay = false) => {
+      if (replay || index !== lastIndex) {
+        from = current;
+        lastIndex = index;
+        finished = false;
+      }
+      if (reduceMotion) {
+        still.src = buttons[index].querySelector("img").src;
         mark.setAttribute("hidden", "");
         still.hidden = false;
-        current = null;
-        return;
+        current = from = null;
+        lastIndex = null;
+        return true;
       }
-      const from = current;
-      const start = performance.now();
-      function tick(now) {
-        const elapsed = Math.max(0, now - start);
-        if (from && elapsed < 100) {
-          const t = ease(elapsed / 100);
-          render(mix(from.p, state.keys[0], t), from.cues.map(c => ({d:c.d, opacity:c.opacity * (1 - t)})));
-        } else {
-          const ms = elapsed - (from ? 100 : 0);
-          const p = pose(state.keys, ms);
-          const phase = clamp((p.signal - state.signalStart) / (1 - state.signalStart));
-          render(p, state.cuePaths.map((cue, i) => ({
-            d:path(cue.ops, cue.values),
-            opacity:index === 2 ? clamp(2 * phase - i) : phase
-          })));
-          if (ms >= state.durationMs) return;
-        }
-        animation = requestAnimationFrame(tick);
+      if (finished) return true;
+      if (from && elapsed < 100) {
+        const t = ease(elapsed / 100);
+        render(mix(from.p, notchArt.states[index].keys[0], t), from.cues.map(c => ({d:c.d, opacity:c.opacity * (1 - t)})));
+        return false;
       }
-      animation = requestAnimationFrame(tick);
-    }
-
-    return show;
+      const state = notchArt.states[index];
+      const ms = elapsed - (from ? 100 : 0);
+      const p = pose(state.keys, ms);
+      const phase = clamp((p.signal - state.signalStart) / (1 - state.signalStart));
+      render(p, state.cuePaths.map((cue, i) => ({
+        d:path(cue.ops, cue.values),
+        opacity:index === 2 ? clamp(2 * phase - i) : phase
+      })));
+      finished = ms >= state.durationMs;
+      return finished;
+    };
   }
 
-  const show = gestures(document.querySelector(".big-notch"));
-  const react = gestures(document.querySelector(".badge"));
-  document.querySelector(".stage").addEventListener("gesture", event => react(event.detail));
+  const drawGesture = gestures(document.querySelector(".big-notch"));
+  let frame;
+  function show(index) {
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    function tick(now) {
+      if (!drawGesture(index, Math.max(0, now - start), now === start)) frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
 
   buttons.forEach((button, i) => button.addEventListener("click", () => {
     buttons[selected].setAttribute("aria-pressed", "false");
@@ -134,6 +129,72 @@
     status.textContent = lines[i];
     show(i);
   }));
-  reduced.addEventListener("change", () => { if (reduced.matches) show(selected); });
-  opening(delightsArt);
+  reduced.addEventListener("change", () => { if (reduceMotion) show(selected); });
+  function notch(element) {
+    const gesture = gestures(element.querySelector(".badge"));
+    const bars = element.querySelectorAll(".level path");
+    return (phase, ms, replay) => {
+      if (element.dataset.phase !== phase) element.dataset.phase = phase;
+      gesture({listening:1, working:3, done:5}[phase], ms, replay);
+      if (phase !== "done") bars.forEach((bar, i) => {
+        const scale = reduceMotion ? 1 : .72 + .28 * Math.sin(ms / (phase === "working" ? 220 : 105) + i * 2);
+        bar.style.transform = `scaleY(${scale})`;
+      });
+    };
+  }
+
+  function scene(element, paint) {
+    const draw = notch(element);
+    const film = document.querySelector("#film-player");
+    let visible = false, paused = false, previous, raf;
+    function tick(now) {
+      const delta = now - previous;
+      previous = now;
+      const [phase, ms] = paint(delta, reduceMotion);
+      draw(phase, ms);
+    }
+    function loop(now) {
+      tick(Math.max(now, previous));
+      raf = requestAnimationFrame(loop);
+    }
+    function sync() {
+      cancelAnimationFrame(raf);
+      previous = performance.now();
+      tick(previous);
+      if (visible && !paused && !document.hidden && !film.open && !reduceMotion) raf = requestAnimationFrame(loop);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .25;
+      sync();
+    }, {threshold:.25}).observe(element);
+    document.addEventListener("visibilitychange", sync);
+    new MutationObserver(sync).observe(film, {attributes:true, attributeFilter:["open"]});
+    reduced.addEventListener("change", sync);
+    sync();
+    return stop => { paused = stop; sync(); };
+  }
+
+  const laptop = document.querySelector(".laptop");
+  const label = laptop.querySelector(".live-notch span");
+  const hello = opening(delightsArt);
+  let elapsed = 0;
+  const pauseLaptop = scene(laptop, delta => {
+    if (elapsed <= delightsArt.sequences[0].durationMs || reduceMotion) hello(reduceMotion ? Infinity : elapsed + delta);
+    elapsed += delta;
+    const time = reduceMotion ? 0 : elapsed % 8500;
+    const phase = time < 3400 ? "listening" : time < 6200 ? "working" : "done";
+    const text = {listening:"Listening", working:"Working", done:"Done"}[phase];
+    if (label.textContent !== text) label.textContent = text;
+    return [phase, time - {listening:0, working:3400, done:6200}[phase]];
+  });
+  const toggle = laptop.querySelector(".toggle");
+  toggle.hidden = reduceMotion;
+  reduced.addEventListener("change", () => { toggle.hidden = reduceMotion; });
+  toggle.addEventListener("click", () => {
+    const paused = toggle.classList.toggle("paused");
+    toggle.setAttribute("aria-label", (paused ? "Play" : "Pause") + " notch animation");
+    pauseLaptop(paused);
+  });
+
+  return {notch, reduced, clamp, ease};
 })();
